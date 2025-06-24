@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Target, Eye, Heart, Users, TrendingUp, Shield, Globe, Zap } from 'lucide-react';
+import { Target, Heart, Users, TrendingUp, Shield, Globe, Zap } from 'lucide-react';
 
 const About = () => {
   const values = [

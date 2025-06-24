@@ -83,30 +83,6 @@ const Investors = () => {
     }
   ];
 
-  const investmentOpportunities = [
-    {
-      title: 'Early-Stage Startups',
-      description: 'Invest in <span className="red-accent">innovative startups</span> with high growth potential across technology, fintech, and emerging sectors.',
-      investmentRange: '$50K - $500K',
-      focus: 'Seed to Series A',
-      benefits: ['High growth potential', 'Diversified portfolio', 'Active involvement', 'Exit opportunities']
-    },
-    {
-      title: 'Scale-Up Enterprises',
-      description: 'Support established businesses ready to <span className="red-accent">scale operations</span> and expand into new markets.',
-      investmentRange: '$500K - $5M',
-      focus: 'Series A to C',
-      benefits: ['Proven business models', 'Market expansion', 'Operational support', 'Strategic guidance']
-    },
-    {
-      title: 'Strategic Partnerships',
-      description: 'Form strategic partnerships to <span className="red-accent">leverage synergies</span> and create mutual value.',
-      investmentRange: 'Custom',
-      focus: 'Joint ventures',
-      benefits: ['Shared resources', 'Market access', 'Risk mitigation', 'Long-term value']
-    }
-  ];
-
   return (
     <div className="min-h-screen pt-20">
       {/* Hero Section */}
