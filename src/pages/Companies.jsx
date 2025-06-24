@@ -85,26 +85,35 @@ const Companies = () => {
         </div>
       </section>
 
-      {/* Companies Overview */}
+      {/* Companies Grid */}
       <section className="section-padding bg-gradient-primary">
         <div className="container-modern">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {companies.map((company, index) => (
-              <div key={index} className="bg-glass-card p-8 rounded-2xl hover-lift">
-                <div className={`w-16 h-16 bg-gradient-to-r ${company.color} rounded-2xl flex items-center justify-center mb-6`}>
-                  <company.icon className="w-8 h-8 text-white" />
+              <div key={index} className="bg-glass-card p-4 sm:p-6 rounded-2xl hover-lift">
+                <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-r from-accent-500 to-accent-600 rounded-xl flex items-center justify-center mb-4">
+                  <company.icon className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
                 </div>
                 <h3 className="heading-3 mb-2">{company.name}</h3>
-                <p className="text-accent-400 font-semibold mb-6">{company.subtitle}</p>
-                <p className="text-text-secondary mb-8 leading-relaxed">
+                <p className="text-text-secondary text-sm mb-4 leading-relaxed">
                   {company.description}
                 </p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="space-y-2 mb-4">
                   {company.features.map((feature, featureIndex) => (
                     <div key={featureIndex} className="flex items-center space-x-2">
-                      <div className="w-2 h-2 bg-accent-400 rounded-full"></div>
-                      <span className="text-text-secondary text-sm">{feature}</span>
+                      <div className="w-1.5 h-1.5 bg-accent-400 rounded-full"></div>
+                      <span className="text-text-secondary text-xs sm:text-sm">{feature}</span>
                     </div>
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {company.tags.map((tag, tagIndex) => (
+                    <span
+                      key={tagIndex}
+                      className="px-2 py-1 bg-accent-500/20 text-accent-400 text-xs rounded-lg"
+                    >
+                      {tag}
+                    </span>
                   ))}
                 </div>
               </div>

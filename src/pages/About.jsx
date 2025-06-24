@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Target, Heart, Users, TrendingUp, Shield, Globe, Zap } from 'lucide-react';
+import { Target, Heart, Users, TrendingUp, Shield, Globe, Zap, Eye } from 'lucide-react';
 
 const About = () => {
   const values = [
@@ -62,47 +62,27 @@ const About = () => {
       {/* Mission & Vision */}
       <section className="section-padding bg-gradient-primary">
         <div className="container-modern">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="heading-2 mb-6">Our <span className="text-gradient">Mission</span></h2>
-              <p className="body-large mb-8">
-                To empower Africa's boldest entrepreneurs and enterprises by providing comprehensive business development services, strategic investments, and access to our extensive network of partners and resources. We believe in the power of <span className="red-accent">innovation</span>, collaboration, and sustainable growth to transform economies and create lasting impact.
-              </p>
-              <div className="space-y-4">
-                <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-accent-400 rounded-full mt-2"></div>
-                  <p className="text-text-secondary">Supporting bold entrepreneurs with comprehensive business solutions</p>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-accent-400 rounded-full mt-2"></div>
-                  <p className="text-text-secondary">Building scalable enterprises across diverse sectors</p>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-accent-400 rounded-full mt-2"></div>
-                  <p className="text-text-secondary">Creating lasting impact through strategic investments</p>
-                </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+            {/* Mission */}
+            <div className="bg-glass-card p-6 sm:p-8 rounded-2xl">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-r from-accent-500 to-accent-600 rounded-xl flex items-center justify-center mb-4 sm:mb-6">
+                <Target className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
               </div>
+              <h3 className="heading-3 mb-4">Our Mission</h3>
+              <p className="text-text-secondary leading-relaxed text-sm sm:text-base">
+                To empower Africa's boldest entrepreneurs by providing strategic investments, innovative partnerships, and comprehensive business development support. We're committed to building sustainable enterprises that drive economic growth and create lasting impact across the continent.
+              </p>
             </div>
-            
-            <div>
-              <h2 className="heading-2 mb-6">Our <span className="text-gradient">Vision</span></h2>
-              <p className="body-large mb-8">
-                To be Africa's most trusted partner for entrepreneurs and enterprises, recognized for our innovative approach to business development, strategic investment acumen, and commitment to sustainable growth that benefits communities across the continent.
-              </p>
-              <div className="space-y-4">
-                <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-accent-400 rounded-full mt-2"></div>
-                  <p className="text-text-secondary">Leading the transformation of African economies</p>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-accent-400 rounded-full mt-2"></div>
-                  <p className="text-text-secondary">Building the next generation of African business leaders</p>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-accent-400 rounded-full mt-2"></div>
-                  <p className="text-text-secondary">Creating sustainable value for all stakeholders</p>
-                </div>
+
+            {/* Vision */}
+            <div className="bg-glass-card p-6 sm:p-8 rounded-2xl">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-r from-accent-500 to-accent-600 rounded-xl flex items-center justify-center mb-4 sm:mb-6">
+                <Eye className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
               </div>
+              <h3 className="heading-3 mb-4">Our Vision</h3>
+              <p className="text-text-secondary leading-relaxed text-sm sm:text-base">
+                To be the leading catalyst for entrepreneurial success in Africa, fostering a thriving ecosystem where bold ideas become transformative businesses. We envision a future where African entrepreneurs lead global innovation and drive sustainable development.
+              </p>
             </div>
           </div>
         </div>

@@ -43,14 +43,14 @@ const Home = () => {
         <div className="absolute bottom-40 left-1/4 w-1 h-1 bg-red-400 rounded-full opacity-50"></div>
         
         <div className="container-modern">
-          <div className="text-center mb-16">
-            <h1 className="heading-1 mb-6">
+          <div className="text-center mb-12 sm:mb-16">
+            <h1 className="heading-1 mb-4 sm:mb-6">
               Empowering Africa's <span className="text-gradient">Boldest</span> <span className="red-accent">Entrepreneurs</span>
             </h1>
-            <p className="body-large max-w-4xl mx-auto mb-8">
+            <p className="body-large max-w-4xl mx-auto mb-6 sm:mb-8 px-4">
               Neo Breed Holdings is a dynamic holdings company that invests in and scales bold entrepreneurs and enterprises across Africa. We're building the future through innovation, collaboration, and sustainable growth.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center px-4">
               <Link to="/companies" className="btn-primary group">
                 Explore Our Companies
                 <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />

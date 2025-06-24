@@ -83,6 +83,37 @@ const Investors = () => {
     }
   ];
 
+  const opportunities = [
+    {
+      title: 'Real Estate Investment',
+      description: 'Invest in rental properties, shopping centers, and commercial real estate',
+      benefits: ['High rental yields', 'Capital appreciation', 'Stable cash flow'],
+      tags: ['Real Estate', 'Rental Income', 'Capital Growth'],
+      icon: Building
+    },
+    {
+      title: 'Digital Property Investment',
+      description: 'Invest in platforms, SaaS businesses, and digital assets',
+      benefits: ['High growth potential', 'Digital asset appreciation', 'Passive income'],
+      tags: ['Digital Assets', 'SaaS', 'Growth'],
+      icon: Globe
+    },
+    {
+      title: 'Equity Stake Investment',
+      description: 'Invest in strategic equity stakes in client ventures and startups',
+      benefits: ['Potential for high returns', 'Early access to growth', 'Board seat'],
+      tags: ['Equity', 'Startup', 'Growth'],
+      icon: TrendingUp
+    },
+    {
+      title: 'Intellectual Property Investment',
+      description: 'Invest in patents, trademarks, and proprietary technology portfolios',
+      benefits: ['Potential for high returns', 'Protective assets', 'Passive income'],
+      tags: ['Intellectual Property', 'Patents', 'Trademarks'],
+      icon: Shield
+    }
+  ];
+
   return (
     <div className="min-h-screen pt-20">
       {/* Hero Section */}
@@ -343,6 +374,50 @@ const Investors = () => {
                 <div className="flex items-center justify-between">
                   <span className="text-text-secondary text-sm">Timeline:</span>
                   <span className="text-accent-400 font-semibold">{option.timeline}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Investment Opportunities */}
+      <section className="section-padding bg-gradient-primary">
+        <div className="container-modern">
+          <div className="text-center mb-12 sm:mb-16">
+            <h2 className="heading-2 mb-4 sm:mb-6">Investment <span className="text-gradient">Opportunities</span></h2>
+            <p className="body-large max-w-3xl mx-auto px-4">
+              Discover how you can partner with us to drive innovation and growth across Africa's most promising sectors.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {opportunities.map((opportunity, index) => (
+              <div key={index} className="bg-glass-card p-4 sm:p-6 rounded-2xl hover-lift">
+                <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-r from-accent-500 to-accent-600 rounded-xl flex items-center justify-center mb-4">
+                  <opportunity.icon className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
+                </div>
+                <h3 className="heading-3 mb-2">{opportunity.title}</h3>
+                <p className="text-text-secondary text-sm mb-4 leading-relaxed">
+                  {opportunity.description}
+                </p>
+                <div className="space-y-2 mb-4">
+                  {opportunity.benefits.map((benefit, benefitIndex) => (
+                    <div key={benefitIndex} className="flex items-center space-x-2">
+                      <CheckCircle className="w-3 h-3 text-accent-400 flex-shrink-0" />
+                      <span className="text-text-secondary text-xs sm:text-sm">{benefit}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {opportunity.tags.map((tag, tagIndex) => (
+                    <span
+                      key={tagIndex}
+                      className="px-2 py-1 bg-accent-500/20 text-accent-400 text-xs rounded-lg"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
             ))}

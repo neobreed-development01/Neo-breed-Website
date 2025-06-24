@@ -29,44 +29,43 @@ const Footer = () => {
 
   return (
     <footer className="bg-primary-900 border-t border-white/10">
-      <div className="container-modern py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="container-modern">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-8">
           {/* Company Info */}
-          <div className="lg:col-span-1">
-            <Link to="/" className="flex items-center space-x-2 mb-6">
-              <div className="w-10 h-10 bg-gradient-to-r from-accent-500 to-accent-600 rounded-xl flex items-center justify-center">
-                <span className="text-white font-bold text-xl">NB</span>
+          <div className="sm:col-span-2 lg:col-span-1">
+            <div className="flex items-center space-x-2 mb-4">
+              <div className="w-8 h-8 bg-gradient-to-r from-accent-500 to-accent-600 rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold text-sm">N</span>
               </div>
-              <span className="text-white font-bold text-xl">
-                Neo Breed Holdings
-              </span>
-            </Link>
-            <p className="text-text-secondary mb-6 leading-relaxed">
-              Empowering Africa's boldest entrepreneurs & enterprises through innovative business development and strategic investments.
+              <span className="text-white font-bold text-lg">Neo Breed</span>
+            </div>
+            <p className="text-text-secondary text-sm leading-relaxed mb-4">
+              Empowering Africa's boldest entrepreneurs through strategic investments, innovative partnerships, and sustainable growth initiatives.
             </p>
-            <div className="flex space-x-4">
-              {socialLinks.map((social) => (
+            <div className="flex space-x-3">
+              {socialLinks.map((social, index) => (
                 <a
-                  key={social.label}
+                  key={index}
                   href={social.href}
-                  className="w-10 h-10 bg-glass-card rounded-xl flex items-center justify-center text-text-secondary hover:text-accent-400 transition-colors duration-200"
-                  aria-label={social.label}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center hover:bg-accent-500/20 transition-colors duration-200"
                 >
-                  <social.icon size={20} />
+                  <social.icon className="w-4 h-4 text-white" />
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Company Links */}
+          {/* Quick Links */}
           <div>
-            <h3 className="text-white font-semibold mb-6">Company</h3>
-            <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
-                <li key={link.name}>
+            <h3 className="text-white font-semibold mb-4">Quick Links</h3>
+            <ul className="space-y-2">
+              {footerLinks.company.map((link, index) => (
+                <li key={index}>
                   <Link
                     to={link.path}
-                    className="text-text-secondary hover:text-accent-400 transition-colors duration-200"
+                    className="text-text-secondary hover:text-accent-400 transition-colors duration-200 text-sm"
                   >
                     {link.name}
                   </Link>
@@ -75,15 +74,15 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Resources Links */}
+          {/* Services */}
           <div>
-            <h3 className="text-white font-semibold mb-6">Resources</h3>
-            <ul className="space-y-3">
-              {footerLinks.resources.map((link) => (
-                <li key={link.name}>
+            <h3 className="text-white font-semibold mb-4">Services</h3>
+            <ul className="space-y-2">
+              {footerLinks.resources.map((link, index) => (
+                <li key={index}>
                   <Link
                     to={link.path}
-                    className="text-text-secondary hover:text-accent-400 transition-colors duration-200"
+                    className="text-text-secondary hover:text-accent-400 transition-colors duration-200 text-sm"
                   >
                     {link.name}
                   </Link>
@@ -94,41 +93,31 @@ const Footer = () => {
 
           {/* Contact Info */}
           <div>
-            <h3 className="text-white font-semibold mb-6">Contact</h3>
-            <div className="space-y-4">
-              <div className="flex items-start space-x-3">
-                <Mail className="w-5 h-5 text-accent-400 mt-1 flex-shrink-0" />
-                <div>
-                  <p className="text-text-secondary text-sm">Email</p>
-                  <a 
-                    href="mailto:ofentse@neobreed.co.za" 
-                    className="text-white hover:text-accent-400 transition-colors duration-200"
-                  >
-                    ofentse@neobreed.co.za
-                  </a>
-                </div>
+            <h3 className="text-white font-semibold mb-4">Contact</h3>
+            <div className="space-y-2">
+              <div className="flex items-start space-x-2">
+                <MapPin className="w-4 h-4 text-accent-400 mt-0.5 flex-shrink-0" />
+                <span className="text-text-secondary text-sm">
+                  Lagos, Nigeria
+                </span>
               </div>
-              <div className="flex items-start space-x-3">
-                <Phone className="w-5 h-5 text-accent-400 mt-1 flex-shrink-0" />
-                <div>
-                  <p className="text-text-secondary text-sm">Phone</p>
-                  <a 
-                    href="tel:+27791770676" 
-                    className="text-white hover:text-accent-400 transition-colors duration-200"
-                  >
-                    +27 79 177 0676
-                  </a>
-                </div>
+              <div className="flex items-center space-x-2">
+                <Mail className="w-4 h-4 text-accent-400" />
+                <a
+                  href="mailto:info@neobreedholdings.com"
+                  className="text-text-secondary hover:text-accent-400 transition-colors duration-200 text-sm"
+                >
+                  info@neobreedholdings.com
+                </a>
               </div>
-              <div className="flex items-start space-x-3">
-                <MapPin className="w-5 h-5 text-accent-400 mt-1 flex-shrink-0" />
-                <div>
-                  <p className="text-text-secondary text-sm">Locations</p>
-                  <p className="text-white text-sm">
-                    Johannesburg, Polokwane,<br />
-                    Durban, Cape Town
-                  </p>
-                </div>
+              <div className="flex items-center space-x-2">
+                <Phone className="w-4 h-4 text-accent-400" />
+                <a
+                  href="tel:+2341234567890"
+                  className="text-text-secondary hover:text-accent-400 transition-colors duration-200 text-sm"
+                >
+                  +234 123 456 7890
+                </a>
               </div>
             </div>
           </div>

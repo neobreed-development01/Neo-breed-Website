@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Globe, Target, Users, TrendingUp, Award, Calendar, MapPin } from 'lucide-react';
+import { ArrowRight, Globe, Target, Users, TrendingUp, Award, Calendar, MapPin, User, Mail, Phone } from 'lucide-react';
 
 const Founder = () => {
   const achievements = [
@@ -60,54 +60,56 @@ const Founder = () => {
         </div>
       </section>
 
-      {/* Founder Profile */}
+      {/* Founder Story */}
       <section className="section-padding bg-gradient-primary">
         <div className="container-modern">
-          <div className="bg-glass-card p-8 md:p-12 rounded-3xl">
-            <div className="grid lg:grid-cols-3 gap-8 items-center">
-              {/* Founder Image Placeholder */}
-              <div className="lg:col-span-1">
-                <div className="w-64 h-64 bg-gradient-to-r from-accent-500 to-accent-600 rounded-3xl flex items-center justify-center mx-auto mb-6">
-                  <div className="text-center text-white">
-                    <div className="text-6xl font-bold mb-2">OM</div>
-                    <div className="text-lg">Founder & CEO</div>
-                  </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div>
+              <h2 className="heading-2 mb-4 sm:mb-6">Meet Our <span className="text-gradient">Founder</span></h2>
+              <p className="body-large mb-6 sm:mb-8">
+                Ofentse Mokwena is the visionary founder of Neo Breed Holdings, a dynamic entrepreneur with a passion for building and scaling businesses across Africa.
+              </p>
+              <div className="space-y-4">
+                <div className="flex items-start space-x-3">
+                  <div className="w-2 h-2 bg-accent-400 rounded-full mt-2 flex-shrink-0"></div>
+                  <p className="text-text-secondary text-sm sm:text-base">Over 10 years of experience in business development and strategic investments</p>
                 </div>
-                <div className="text-center">
-                  <h2 className="heading-2 mb-2">Ofentse Manchidi</h2>
-                  <p className="text-accent-400 font-semibold mb-4">Founder & CEO</p>
-                  <p className="text-text-secondary text-sm mb-4">
-                    Serial entrepreneur, ecosystem builder, and visionary leader
-                  </p>
-                  <div className="flex items-center justify-center space-x-4 text-sm text-text-secondary">
-                    <div className="flex items-center space-x-1">
-                      <MapPin className="w-4 h-4" />
-                      <span>South Africa</span>
-                    </div>
-                    <div className="flex items-center space-x-1">
-                      <Calendar className="w-4 h-4" />
-                      <span>2024</span>
-                    </div>
-                  </div>
+                <div className="flex items-start space-x-3">
+                  <div className="w-2 h-2 bg-accent-400 rounded-full mt-2 flex-shrink-0"></div>
+                  <p className="text-text-secondary text-sm sm:text-base">Passionate about empowering African entrepreneurs and driving economic growth</p>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <div className="w-2 h-2 bg-accent-400 rounded-full mt-2 flex-shrink-0"></div>
+                  <p className="text-text-secondary text-sm sm:text-base">Committed to building sustainable enterprises that create lasting impact</p>
                 </div>
               </div>
+            </div>
 
-              {/* Founder Bio */}
-              <div className="lg:col-span-2">
-                <h3 className="heading-3 mb-6">Biography</h3>
-                <div className="space-y-4 text-text-secondary leading-relaxed">
-                  <p>
-                    Ofentse Manchidi is a serial entrepreneur and ecosystem builder with a deep passion for transforming Africa's economic landscape. As the founder and CEO of Neo Breed Holdings, he leads a pioneering multi-division business group that combines high-performance service delivery with strategic asset acquisition.
-                  </p>
-                  <p>
-                    With a vision to build Africa's first powerful multi-industry conglomerate, Ofentse has developed the innovative "dual-engine" business model that creates sustainable, self-generating ecosystems. This model ensures that service revenues directly fund asset growth, creating a virtuous cycle of wealth creation and economic development.
-                  </p>
-                  <p>
-                    His leadership philosophy centers around three core pillars: talent, systems, and scalable assets. By harnessing the power of human potential, building robust operational systems, and acquiring high-value assets, Ofentse is creating a new paradigm for African business success.
-                  </p>
-                  <p>
-                    Beyond business, Ofentse is committed to community development and economic empowerment. Through initiatives like the Neo Breed Talent Sessions & Creatives Bus Tour and Cash Flow Breeds Community, he's taking talent development and business growth directly to communities across South Africa.
-                  </p>
+            <div className="bg-glass-card p-6 sm:p-8 rounded-2xl">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-r from-accent-500 to-accent-600 rounded-2xl flex items-center justify-center mb-4 sm:mb-6">
+                <User className="w-10 h-10 sm:w-12 sm:h-12 text-white" />
+              </div>
+              <h3 className="heading-3 mb-2">Ofentse Mokwena</h3>
+              <p className="text-accent-400 font-semibold text-sm sm:text-base mb-4">Founder & CEO</p>
+              <p className="text-text-secondary text-sm sm:text-base leading-relaxed mb-6">
+                A visionary leader with a deep understanding of African markets and a commitment to fostering entrepreneurial success across the continent.
+              </p>
+              <div className="space-y-3">
+                <div className="flex items-center space-x-3">
+                  <Mail className="w-4 h-4 text-accent-400" />
+                  <a href="mailto:ofentse@neobreed.co.za" className="text-text-secondary hover:text-accent-400 transition-colors duration-200 text-sm">
+                    ofentse@neobreed.co.za
+                  </a>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <Phone className="w-4 h-4 text-accent-400" />
+                  <a href="tel:+27791770676" className="text-text-secondary hover:text-accent-400 transition-colors duration-200 text-sm">
+                    +27 79 177 0676
+                  </a>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <MapPin className="w-4 h-4 text-accent-400" />
+                  <span className="text-text-secondary text-sm">Johannesburg, South Africa</span>
                 </div>
               </div>
             </div>

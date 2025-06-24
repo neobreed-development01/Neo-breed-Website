@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Users, Building, Users as Handshake, Briefcase, Target, Globe, Zap } from 'lucide-react';
+import { ArrowRight, Users, Building, Users as Handshake, Briefcase, Target, Globe, Zap, CheckCircle, TrendingUp } from 'lucide-react';
 
 const JoinUs = () => {
   const opportunities = [
@@ -83,6 +83,41 @@ const JoinUs = () => {
     }
   ];
 
+  const careers = [
+    {
+      title: 'Business Analyst',
+      department: 'Solutions Creation',
+      description: 'Analyze business processes and develop solutions',
+      requirements: ['Bachelor\'s degree in Business or related field', 'Strong analytical skills'],
+      skills: ['Excel', 'SQL', 'Business Intelligence'],
+      icon: Target
+    },
+    {
+      title: 'Marketing Manager',
+      department: 'Services',
+      description: 'Plan and execute marketing strategies',
+      requirements: ['Bachelor\'s degree in Marketing', '5+ years of marketing experience'],
+      skills: ['SEO', 'Content Marketing', 'Social Media'],
+      icon: Globe
+    },
+    {
+      title: 'Financial Analyst',
+      department: 'Finance',
+      description: 'Analyze financial data and make investment recommendations',
+      requirements: ['CFA certification', 'Strong financial modeling skills'],
+      skills: ['Financial Modeling', 'Risk Management'],
+      icon: TrendingUp
+    },
+    {
+      title: 'HR Specialist',
+      department: 'HR',
+      description: 'Manage HR functions and employee relations',
+      requirements: ['SHRM certification', '5+ years of HR experience'],
+      skills: ['HRIS', 'Talent Acquisition', 'Employee Relations'],
+      icon: Users
+    }
+  ];
+
   return (
     <div className="min-h-screen pt-20">
       {/* Hero Section */}
@@ -132,24 +167,40 @@ const JoinUs = () => {
       {/* Career Opportunities */}
       <section className="section-padding bg-gradient-primary">
         <div className="container-modern">
-          <div className="text-center mb-16">
-            <h2 className="heading-2 mb-6">Career <span className="text-gradient">Opportunities</span></h2>
-            <p className="body-large max-w-3xl mx-auto">
-              Join our specialized departments and be part of a team that's building Africa's most dynamic holdings company.
+          <div className="text-center mb-12 sm:mb-16">
+            <h2 className="heading-2 mb-4 sm:mb-6">Career <span className="text-gradient">Opportunities</span></h2>
+            <p className="body-large max-w-3xl mx-auto px-4">
+              Join our dynamic team and be part of Africa's entrepreneurial revolution. We're looking for passionate individuals who share our vision for innovation and growth.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {departments.map((dept, index) => (
-              <div key={index} className="bg-glass-card p-6 rounded-2xl hover-lift">
-                <div className="w-12 h-12 bg-gradient-to-r from-accent-500 to-accent-600 rounded-xl flex items-center justify-center mb-4">
-                  <dept.icon className="w-6 h-6 text-white" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {careers.map((career, index) => (
+              <div key={index} className="bg-glass-card p-4 sm:p-6 rounded-2xl hover-lift">
+                <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-r from-accent-500 to-accent-600 rounded-xl flex items-center justify-center mb-4">
+                  <career.icon className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
                 </div>
-                <h4 className="font-semibold text-white mb-2">{dept.name}</h4>
-                <p className="text-text-secondary text-sm mb-4">{dept.description}</p>
-                <div className="space-y-1">
-                  {dept.roles.map((role, roleIndex) => (
-                    <p key={roleIndex} className="text-text-secondary text-sm">• {role}</p>
+                <h3 className="heading-3 mb-2">{career.title}</h3>
+                <p className="text-accent-400 font-semibold text-sm mb-3">{career.department}</p>
+                <p className="text-text-secondary text-sm mb-4 leading-relaxed">
+                  {career.description}
+                </p>
+                <div className="space-y-2 mb-4">
+                  {career.requirements.map((requirement, reqIndex) => (
+                    <div key={reqIndex} className="flex items-center space-x-2">
+                      <CheckCircle className="w-3 h-3 text-accent-400 flex-shrink-0" />
+                      <span className="text-text-secondary text-xs sm:text-sm">{requirement}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {career.skills.map((skill, skillIndex) => (
+                    <span
+                      key={skillIndex}
+                      className="px-2 py-1 bg-accent-500/20 text-accent-400 text-xs rounded-lg"
+                    >
+                      {skill}
+                    </span>
                   ))}
                 </div>
               </div>

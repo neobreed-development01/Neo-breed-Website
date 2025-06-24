@@ -113,11 +113,11 @@ const Services = () => {
       {/* Services Grid */}
       <section className="section-padding bg-gradient-primary">
         <div className="container-modern">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {services.map((service, index) => (
-              <div key={index} className="bg-glass-card p-6 rounded-2xl hover-lift">
-                <div className="w-12 h-12 bg-gradient-to-r from-accent-500 to-accent-600 rounded-xl flex items-center justify-center mb-4">
-                  <service.icon className="w-6 h-6 text-white" />
+              <div key={index} className="bg-glass-card p-4 sm:p-6 rounded-2xl hover-lift">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-r from-accent-500 to-accent-600 rounded-xl flex items-center justify-center mb-4">
+                  <service.icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                 </div>
                 <h3 className="heading-3 mb-3">{service.title}</h3>
                 <p className="text-text-secondary text-sm mb-4 leading-relaxed">

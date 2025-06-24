@@ -21,14 +21,30 @@ const Navbar = () => {
       }
     };
 
+    const handleEscape = (event) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+
     window.addEventListener('scroll', handleScroll);
     document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    
+    // Prevent body scroll when menu is open
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
     
     return () => {
       window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+      document.body.style.overflow = 'unset';
     };
-  }, []);
+  }, [isOpen]);
 
   const navItems = [
     { name: 'Home', path: '/' },
@@ -45,79 +61,107 @@ const Navbar = () => {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-glass-card backdrop-blur-xl shadow-lg' : 'bg-transparent'
-    }`}>
-      <div className="container-modern">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2 group">
-            <div className="w-10 h-10 bg-gradient-to-r from-accent-500 to-accent-600 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
-              <span className="text-white font-bold text-xl">NB</span>
-            </div>
-            <span className="text-white font-bold text-xl hidden sm:block">
-              Neo Breed Holdings
-            </span>
-          </Link>
+    <>
+      <nav className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
+        isScrolled ? 'bg-glass-card backdrop-blur-xl shadow-2xl' : 'bg-transparent'
+      }`}>
+        <div className="container-modern">
+          <div className="flex items-center justify-between h-20">
+            {/* Logo */}
+            <Link to="/" className="flex items-center space-x-2 group">
+              <div className="w-10 h-10 bg-gradient-to-r from-accent-500 to-accent-600 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
+                <span className="text-white font-bold text-xl">NB</span>
+              </div>
+              <span className="text-white font-bold text-xl hidden sm:block">
+                Neo Breed Holdings
+              </span>
+            </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-8">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                to={item.path}
-                className={`text-sm font-medium transition-colors duration-200 hover:text-accent-400 relative ${
-                  isActive(item.path) 
-                    ? 'text-accent-400' 
-                    : 'text-text-secondary hover:text-text-primary'
-                }`}
-              >
-                {item.name}
-                {isActive(item.path) && (
-                  <div className="absolute -bottom-1 left-0 right-0 h-0.5 bg-accent-400 rounded-full"></div>
-                )}
-              </Link>
-            ))}
-          </div>
-
-          {/* Mobile menu button */}
-          <button
-            ref={buttonRef}
-            onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 text-text-primary hover:text-accent-400 transition-colors focus:outline-none focus:ring-2 focus:ring-accent-400 focus:ring-offset-2 focus:ring-offset-primary-900 rounded-lg"
-            aria-label={isOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={isOpen}
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div 
-            ref={mobileMenuRef}
-            className="lg:hidden absolute top-full left-0 right-0 bg-glass-card backdrop-blur-xl border-t border-white/10 mt-2 rounded-2xl shadow-2xl animate-fade-in"
-          >
-            <div className="px-4 py-6 space-y-2">
+            {/* Desktop Navigation */}
+            <div className="hidden lg:flex items-center space-x-8">
               {navItems.map((item) => (
                 <Link
                   key={item.name}
                   to={item.path}
-                  onClick={() => setIsOpen(false)}
-                  className={`block text-sm font-medium transition-colors duration-200 hover:text-accent-400 px-4 py-3 rounded-xl ${
+                  className={`text-sm font-medium transition-colors duration-200 hover:text-accent-500 relative ${
                     isActive(item.path) 
-                      ? 'text-accent-400 bg-accent-500/10' 
-                      : 'text-text-secondary hover:text-text-primary hover:bg-white/5'
+                      ? 'text-accent-500' 
+                      : 'text-text-secondary hover:text-text-primary'
                   }`}
+                >
+                  {item.name}
+                  {isActive(item.path) && (
+                    <div className="absolute -bottom-1 left-0 right-0 h-0.5 bg-accent-500 rounded-full"></div>
+                  )}
+                </Link>
+              ))}
+            </div>
+
+            {/* Mobile menu button */}
+            <button
+              ref={buttonRef}
+              onClick={() => setIsOpen(!isOpen)}
+              className="lg:hidden p-3 text-text-primary hover:text-accent-500 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2 focus:ring-offset-primary-900 rounded-xl hover:bg-white/5"
+              aria-label={isOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isOpen}
+            >
+              <div className="relative w-6 h-6">
+                <span className={`absolute inset-0 transform transition-all duration-300 ${
+                  isOpen ? 'rotate-45 translate-y-0' : '-translate-y-1'
+                }`}>
+                  <div className={`w-6 h-0.5 bg-current transform transition-all duration-300 ${
+                    isOpen ? 'rotate-45' : 'rotate-0'
+                  }`}></div>
+                </span>
+                <span className={`absolute inset-0 transform transition-all duration-300 ${
+                  isOpen ? 'opacity-0' : 'opacity-100'
+                }`}>
+                  <div className="w-6 h-0.5 bg-current"></div>
+                </span>
+                <span className={`absolute inset-0 transform transition-all duration-300 ${
+                  isOpen ? '-rotate-45 translate-y-0' : 'translate-y-1'
+                }`}>
+                  <div className={`w-6 h-0.5 bg-current transform transition-all duration-300 ${
+                    isOpen ? '-rotate-45' : 'rotate-0'
+                  }`}></div>
+                </span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile Navigation Overlay - Outside navbar container */}
+      {isOpen && (
+        <div className="lg:hidden fixed inset-0 bg-black/60 backdrop-blur-md z-50 animate-fade-in" onClick={() => setIsOpen(false)}>
+          <div 
+            ref={mobileMenuRef}
+            className="fixed top-20 left-4 right-4 bg-mobile-menu animate-slide-down max-h-[calc(100vh-5rem)] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-6 space-y-1">
+              {navItems.map((item, index) => (
+                <Link
+                  key={item.name}
+                  to={item.path}
+                  onClick={() => setIsOpen(false)}
+                  className={`mobile-nav-item ${
+                    isActive(item.path) 
+                      ? 'mobile-nav-active' 
+                      : 'mobile-nav-inactive'
+                  }`}
+                  style={{
+                    animationDelay: `${index * 50}ms`
+                  }}
                 >
                   {item.name}
                 </Link>
               ))}
             </div>
           </div>
-        )}
-      </div>
-    </nav>
+        </div>
+      )}
+    </>
   );
 };
 

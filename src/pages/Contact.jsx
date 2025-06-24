@@ -128,15 +128,10 @@ const Contact = () => {
         <div className="container-modern">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
             {/* Form */}
-            <div className="bg-glass-card p-8 rounded-2xl">
-              <h2 className="heading-2 mb-6">Send Us a <span className="text-gradient">Message</span></h2>
-              
+            <div className="lg:col-span-2">
               {isSubmitted ? (
-                <div className="text-center py-8">
-                  <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <CheckCircle className="w-8 h-8 text-white" />
-                  </div>
-                  <h3 className="heading-3 mb-2 text-white">Message Sent!</h3>
+                <div className="bg-glass-card p-6 sm:p-8 rounded-2xl text-center">
+                  <h3 className="heading-3 mb-4">Message Sent Successfully!</h3>
                   <p className="text-text-secondary mb-6">
                     Thank you for reaching out. We'll get back to you within 24 hours.
                   </p>
@@ -148,8 +143,8 @@ const Contact = () => {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
+                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                     <div>
                       <label htmlFor="name" className="block text-white font-medium mb-2">
                         Full Name *
@@ -161,7 +156,7 @@ const Contact = () => {
                         value={formData.name}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 bg-primary-800/50 border border-white/20 rounded-xl text-white placeholder-text-secondary focus:outline-none focus:border-accent-400 transition-colors duration-200"
+                        className="w-full px-3 sm:px-4 py-3 bg-primary-800/50 border border-white/20 rounded-xl text-white placeholder-text-secondary focus:outline-none focus:border-accent-400 transition-colors duration-200 text-sm sm:text-base"
                         placeholder="Enter your full name"
                       />
                     </div>
@@ -177,13 +172,13 @@ const Contact = () => {
                         value={formData.email}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 bg-primary-800/50 border border-white/20 rounded-xl text-white placeholder-text-secondary focus:outline-none focus:border-accent-400 transition-colors duration-200"
+                        className="w-full px-3 sm:px-4 py-3 bg-primary-800/50 border border-white/20 rounded-xl text-white placeholder-text-secondary focus:outline-none focus:border-accent-400 transition-colors duration-200 text-sm sm:text-base"
                         placeholder="Enter your email address"
                       />
                     </div>
                   </div>
 
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                     <div>
                       <label htmlFor="phone" className="block text-white font-medium mb-2">
                         Phone Number
@@ -194,7 +189,7 @@ const Contact = () => {
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 bg-primary-800/50 border border-white/20 rounded-xl text-white placeholder-text-secondary focus:outline-none focus:border-accent-400 transition-colors duration-200"
+                        className="w-full px-3 sm:px-4 py-3 bg-primary-800/50 border border-white/20 rounded-xl text-white placeholder-text-secondary focus:outline-none focus:border-accent-400 transition-colors duration-200 text-sm sm:text-base"
                         placeholder="Enter your phone number"
                       />
                     </div>
@@ -209,7 +204,7 @@ const Contact = () => {
                         name="company"
                         value={formData.company}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 bg-primary-800/50 border border-white/20 rounded-xl text-white placeholder-text-secondary focus:outline-none focus:border-accent-400 transition-colors duration-200"
+                        className="w-full px-3 sm:px-4 py-3 bg-primary-800/50 border border-white/20 rounded-xl text-white placeholder-text-secondary focus:outline-none focus:border-accent-400 transition-colors duration-200 text-sm sm:text-base"
                         placeholder="Enter your company name"
                       />
                     </div>
@@ -225,7 +220,7 @@ const Contact = () => {
                       value={formData.interest}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 bg-primary-800/50 border border-white/20 rounded-xl text-white focus:outline-none focus:border-accent-400 transition-colors duration-200"
+                      className="w-full px-3 sm:px-4 py-3 bg-primary-800/50 border border-white/20 rounded-xl text-white focus:outline-none focus:border-accent-400 transition-colors duration-200 text-sm sm:text-base"
                     >
                       <option value="">Select an area of interest</option>
                       {interests.map((interest, index) => (
@@ -245,7 +240,7 @@ const Contact = () => {
                       onChange={handleChange}
                       required
                       rows={6}
-                      className="w-full px-4 py-3 bg-primary-800/50 border border-white/20 rounded-xl text-white placeholder-text-secondary focus:outline-none focus:border-accent-400 transition-colors duration-200 resize-none"
+                      className="w-full px-3 sm:px-4 py-3 bg-primary-800/50 border border-white/20 rounded-xl text-white placeholder-text-secondary focus:outline-none focus:border-accent-400 transition-colors duration-200 resize-none text-sm sm:text-base"
                       placeholder="Tell us about your project, partnership interest, or any questions you have..."
                     />
                   </div>

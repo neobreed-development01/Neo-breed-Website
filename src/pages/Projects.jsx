@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Users, TrendingUp, Globe, ArrowRight, Calendar, MapPin, Target } from 'lucide-react';
+import { Users, TrendingUp, Globe, ArrowRight, Calendar, MapPin, Target, CheckCircle } from 'lucide-react';
 
 const Projects = () => {
   const projects = [
@@ -115,89 +115,35 @@ const Projects = () => {
         </div>
       </section>
 
-      {/* Current Projects */}
+      {/* Projects Grid */}
       <section className="section-padding bg-gradient-primary">
         <div className="container-modern">
-          <div className="text-center mb-16">
-            <h2 className="heading-2 mb-6">Current <span className="text-gradient">Projects</span></h2>
-            <p className="body-large max-w-3xl mx-auto">
-              Our active initiatives are transforming communities and creating opportunities across South Africa.
-            </p>
-          </div>
-
-          <div className="space-y-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {projects.map((project, index) => (
-              <div key={index} className="bg-glass-card p-8 rounded-2xl hover-lift">
-                <div className="grid lg:grid-cols-3 gap-8">
-                  {/* Project Info */}
-                  <div className="lg:col-span-2">
-                    <div className="flex items-start space-x-4 mb-6">
-                      <div className={`w-12 h-12 bg-gradient-to-r ${project.color} rounded-xl flex items-center justify-center flex-shrink-0`}>
-                        <project.icon className="w-6 h-6 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="heading-3 mb-2">{project.title}</h3>
-                        <p className="text-accent-400 font-semibold mb-2">{project.subtitle}</p>
-                        <div className="flex items-center space-x-4">
-                          <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                            project.status === 'Active' 
-                              ? 'bg-green-500/20 text-green-400' 
-                              : 'bg-yellow-500/20 text-yellow-400'
-                          }`}>
-                            {project.status}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                    
-                    <p className="text-text-secondary mb-6 leading-relaxed">
-                      {project.description}
-                    </p>
-                    
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <div>
-                        <h4 className="font-semibold text-white mb-3 flex items-center">
-                          <MapPin className="w-4 h-4 mr-2" />
-                          Locations
-                        </h4>
-                        <div className="space-y-1">
-                          {project.locations.map((location, locIndex) => (
-                            <p key={locIndex} className="text-text-secondary text-sm">• {location}</p>
-                          ))}
-                        </div>
-                      </div>
-                      
-                      <div>
-                        <h4 className="font-semibold text-white mb-3 flex items-center">
-                          <Target className="w-4 h-4 mr-2" />
-                          Impact
-                        </h4>
-                        <p className="text-text-secondary text-sm">{project.impact}</p>
-                      </div>
-                    </div>
+              <div key={index} className="bg-glass-card p-4 sm:p-6 rounded-2xl hover-lift">
+                <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-r from-accent-500 to-accent-600 rounded-xl flex items-center justify-center mb-4">
+                  <project.icon className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
+                </div>
+                <h3 className="heading-3 mb-2">{project.title}</h3>
+                <p className="text-accent-400 font-semibold text-sm mb-3">{project.subtitle}</p>
+                <p className="text-text-secondary text-sm mb-4 leading-relaxed">
+                  {project.description}
+                </p>
+                <div className="space-y-2 mb-4">
+                  <div className="flex items-center space-x-2">
+                    <CheckCircle className="w-3 h-3 text-accent-400 flex-shrink-0" />
+                    <span className="text-text-secondary text-xs sm:text-sm">{project.impact}</span>
                   </div>
-                  
-                  {/* Project Stats */}
-                  <div className="lg:col-span-1">
-                    <div className="bg-primary-800/50 p-6 rounded-xl">
-                      <h4 className="font-semibold text-white mb-4">Project Highlights</h4>
-                      <div className="space-y-4">
-                        <div className="text-center p-4 bg-glass-card rounded-lg">
-                          <div className="text-2xl font-bold text-accent-400 mb-1">
-                            {project.status === 'Active' ? 'Live' : 'Coming'}
-                          </div>
-                          <div className="text-text-secondary text-sm">Status</div>
-                        </div>
-                        
-                        <div className="text-center p-4 bg-glass-card rounded-lg">
-                          <div className="text-2xl font-bold text-accent-400 mb-1">
-                            {project.locations.length}
-                          </div>
-                          <div className="text-text-secondary text-sm">Locations</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {project.locations.map((location, locIndex) => (
+                    <span
+                      key={locIndex}
+                      className="px-2 py-1 bg-accent-500/20 text-accent-400 text-xs rounded-lg"
+                    >
+                      {location}
+                    </span>
+                  ))}
                 </div>
               </div>
             ))}
