@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #0f172a;
+    color: #f1f5f9;
+  }
+}
+
+@layer components {
+  .bg-glass-card {
+    @apply bg-white/5 backdrop-blur-xl border-2 border-white/20 rounded-2xl;
+  }
+  
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+  
+  .hover-lift:hover {
+    @apply transform -translate-y-1 shadow-2xl;
+  }
+  
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+  
+  .container-modern {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-gradient-to-r from-accent-500 to-accent-600 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 ease-out hover:scale-105 hover:shadow-2xl hover:shadow-accent-500/40 hover:border-2 hover:border-red-500/60 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2 focus:ring-offset-primary-900;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center bg-transparent border-2 border-white/20 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 ease-out hover:bg-white/10 hover:border-red-500/60 focus:outline-none focus:ring-2 focus:ring-white/20 focus:ring-offset-2 focus:ring-offset-primary-900;
+  }
+  
+  .heading-1 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold text-text-primary;
+  }
+  
+  .heading-2 {
+    @apply text-3xl md:text-4xl lg:text-5xl font-semibold text-text-primary;
+  }
+  
+  .heading-3 {
+    @apply text-2xl md:text-3xl font-semibold text-text-primary;
+  }
+  
+  .body-large {
+    @apply text-lg md:text-xl leading-relaxed text-text-secondary;
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-500 to-accent-600 bg-clip-text text-transparent;
+  }
+  
+  .text-gradient-red {
+    @apply bg-gradient-to-r from-red-500 to-red-600 bg-clip-text text-transparent;
+  }
+  
+  .bg-gradient-primary {
+    @apply bg-gradient-to-br from-primary-900 via-primary-800 to-primary-900;
+  }
+  
+  .red-accent {
+    @apply text-red-400;
+  }
+  
+  .red-accent-hover:hover {
+    @apply text-red-400 transition-colors duration-200;
+  }
+} 
