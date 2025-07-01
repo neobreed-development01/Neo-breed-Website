@@ -76,15 +76,26 @@ const Contact = () => {
   return (
     <div className="min-h-screen pt-20">
       {/* Hero Section */}
-      <section className="section-padding bg-gradient-primary">
-        <div className="container-modern">
+      <section className="section-padding bg-gradient-primary relative overflow-hidden">
+        {/* Background Elements */}
+        <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 to-transparent"></div>
+        <div className="absolute top-20 left-10 w-32 h-32 bg-green-500/5 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-20 right-10 w-40 h-40 bg-green-500/5 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
+        <div className="absolute top-1/2 left-1/4 w-24 h-24 bg-green-500/10 rounded-full blur-2xl animate-pulse" style={{animationDelay: '2s'}}></div>
+        <div className="absolute bottom-1/3 right-1/4 w-20 h-20 bg-green-400/8 rounded-full blur-2xl animate-pulse" style={{animationDelay: '3s'}}></div>
+        
+        <div className="container-modern relative z-10">
           <div className="text-center mb-16">
+            <div className="inline-flex items-center space-x-2 bg-glass-card px-6 py-3 rounded-full mb-8 border border-green-500/20 hover:border-green-500/40 transition-all duration-300 hover:scale-105">
+              <img src="/logo.jpg" alt="Neo Breed Logo" className="w-6 h-6 object-cover rounded" />
+              <span className="text-green-400 text-sm font-medium">Contact Us</span>
+            </div>
             <h1 className="heading-1 mb-6">
               Get in <span className="text-gradient">Touch</span>
             </h1>
             <p 
               className="body-large max-w-4xl mx-auto"
-              dangerouslySetInnerHTML={{ __html: "Ready to <span className=\"red-accent\">start your journey</span> with Neo Breed Holdings? Whether you're looking for business development services, investment opportunities, or strategic partnerships, we're here to help you achieve your goals." }}
+              dangerouslySetInnerHTML={{ __html: "Ready to <span className=\"text-green-400\">start your journey</span> with Neo Breed Holdings? Whether you're looking for business development services, investment opportunities, or strategic partnerships, we're here to help you achieve your goals." }}
             />
           </div>
         </div>
@@ -102,20 +113,22 @@ const Contact = () => {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {contactInfo.map((info, index) => (
-              <div key={index} className="bg-glass-card p-6 rounded-2xl hover-lift text-center">
-                <div className="w-12 h-12 bg-gradient-to-r from-accent-500 to-accent-600 rounded-xl flex items-center justify-center mx-auto mb-4">
-                  <info.icon className="w-6 h-6 text-white" />
+              <div key={index} className="bg-glass-card p-8 rounded-3xl hover-lift text-center group relative overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-r from-green-500/5 to-green-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
+                  <div className="absolute inset-0 bg-green-500/10"></div>
+                  <info.icon className="w-8 h-8 text-white relative z-10" />
                 </div>
-                <h3 className="font-semibold text-white mb-2">{info.title}</h3>
+                <h3 className="font-semibold text-white mb-3">{info.title}</h3>
                 {info.link ? (
                   <a 
                     href={info.link}
-                    className="text-accent-400 hover:text-accent-300 transition-colors duration-200 block mb-2"
+                    className="text-green-400 hover:text-green-300 transition-colors duration-200 block mb-3 group-hover:text-white"
                   >
                     {info.value}
                   </a>
                 ) : (
-                  <p className="text-accent-400 mb-2">{info.value}</p>
+                  <p className="text-green-400 mb-3 group-hover:text-white transition-colors duration-300">{info.value}</p>
                 )}
                 <p className="text-text-secondary text-sm">{info.description}</p>
               </div>
@@ -127,24 +140,42 @@ const Contact = () => {
       {/* Contact Form */}
       <section className="section-padding bg-gradient-primary">
         <div className="container-modern">
+          <div className="text-center mb-16">
+            <h2 className="heading-2 mb-6">Send Us a <span className="text-gradient">Message</span></h2>
+            <p className="body-large max-w-2xl mx-auto text-text-secondary">
+              Tell us about your project, partnership interest, or any questions you have. We'll get back to you within 24 hours.
+            </p>
+          </div>
+          
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
             {/* Form */}
             <div className="lg:col-span-2">
               {isSubmitted ? (
-                <div className="bg-glass-card p-6 sm:p-8 rounded-2xl text-center">
-                  <h3 className="heading-3 mb-4">Message Sent Successfully!</h3>
-                  <p className="text-text-secondary mb-6">
-                    Thank you for reaching out. We'll get back to you within 24 hours.
-                  </p>
-                  <button
-                    onClick={() => setIsSubmitted(false)}
-                    className="btn-primary"
-                  >
-                    Send Another Message
-                  </button>
+                <div className="bg-glass-card p-8 sm:p-12 rounded-3xl text-center relative overflow-hidden">
+                  <div className="absolute top-6 right-6 w-16 h-16 bg-green-500/8 rounded-full blur-xl animate-pulse"></div>
+                  <div className="absolute bottom-6 left-6 w-12 h-12 bg-green-400/6 rounded-full blur-lg animate-pulse" style={{animationDelay: '1s'}}></div>
+                  <div className="relative z-10">
+                    <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                      <CheckCircle className="w-8 h-8 text-white" />
+                    </div>
+                    <h3 className="heading-3 mb-4">Message Sent Successfully!</h3>
+                    <p className="text-text-secondary mb-8">
+                      Thank you for reaching out. We'll get back to you within 24 hours.
+                    </p>
+                    <button
+                      onClick={() => setIsSubmitted(false)}
+                      className="btn-primary group"
+                    >
+                      Send Another Message
+                      <Send className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
+                    </button>
+                  </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+                <form onSubmit={handleSubmit} className="bg-glass-card p-8 rounded-3xl space-y-6 relative overflow-hidden">
+                  <div className="absolute top-6 right-6 w-16 h-16 bg-green-500/8 rounded-full blur-xl animate-pulse"></div>
+                  <div className="absolute bottom-6 left-6 w-12 h-12 bg-green-400/6 rounded-full blur-lg animate-pulse" style={{animationDelay: '1s'}}></div>
+                  <div className="relative z-10 space-y-6">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                     <div>
                       <label htmlFor="name" className="block text-white font-medium mb-2">
@@ -157,7 +188,7 @@ const Contact = () => {
                         value={formData.name}
                         onChange={handleChange}
                         required
-                        className="w-full px-3 sm:px-4 py-3 bg-primary-800/50 border border-white/20 rounded-xl text-white placeholder-text-secondary focus:outline-none focus:border-accent-400 transition-colors duration-200 text-sm sm:text-base"
+                        className="w-full px-4 py-4 bg-primary-800/30 border border-white/20 rounded-2xl text-white placeholder-text-secondary focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/20 transition-all duration-300 text-sm sm:text-base backdrop-blur-sm"
                         placeholder="Enter your full name"
                       />
                     </div>
@@ -173,7 +204,7 @@ const Contact = () => {
                         value={formData.email}
                         onChange={handleChange}
                         required
-                        className="w-full px-3 sm:px-4 py-3 bg-primary-800/50 border border-white/20 rounded-xl text-white placeholder-text-secondary focus:outline-none focus:border-accent-400 transition-colors duration-200 text-sm sm:text-base"
+                        className="w-full px-4 py-4 bg-primary-800/30 border border-white/20 rounded-2xl text-white placeholder-text-secondary focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/20 transition-all duration-300 text-sm sm:text-base backdrop-blur-sm"
                         placeholder="Enter your email address"
                       />
                     </div>
@@ -190,7 +221,7 @@ const Contact = () => {
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        className="w-full px-3 sm:px-4 py-3 bg-primary-800/50 border border-white/20 rounded-xl text-white placeholder-text-secondary focus:outline-none focus:border-accent-400 transition-colors duration-200 text-sm sm:text-base"
+                        className="w-full px-4 py-4 bg-primary-800/30 border border-white/20 rounded-2xl text-white placeholder-text-secondary focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/20 transition-all duration-300 text-sm sm:text-base backdrop-blur-sm"
                         placeholder="Enter your phone number"
                       />
                     </div>
@@ -205,7 +236,7 @@ const Contact = () => {
                         name="company"
                         value={formData.company}
                         onChange={handleChange}
-                        className="w-full px-3 sm:px-4 py-3 bg-primary-800/50 border border-white/20 rounded-xl text-white placeholder-text-secondary focus:outline-none focus:border-accent-400 transition-colors duration-200 text-sm sm:text-base"
+                        className="w-full px-4 py-4 bg-primary-800/30 border border-white/20 rounded-2xl text-white placeholder-text-secondary focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/20 transition-all duration-300 text-sm sm:text-base backdrop-blur-sm"
                         placeholder="Enter your company name"
                       />
                     </div>
@@ -221,7 +252,7 @@ const Contact = () => {
                       value={formData.interest}
                       onChange={handleChange}
                       required
-                      className="w-full px-3 sm:px-4 py-3 bg-primary-800/50 border border-white/20 rounded-xl text-white focus:outline-none focus:border-accent-400 transition-colors duration-200 text-sm sm:text-base"
+                      className="w-full px-4 py-4 bg-primary-800/30 border border-white/20 rounded-2xl text-white placeholder-text-secondary focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/20 transition-all duration-300 text-sm sm:text-base backdrop-blur-sm"
                     >
                       <option value="">Select an area of interest</option>
                       {interests.map((interest, index) => (
@@ -241,7 +272,7 @@ const Contact = () => {
                       onChange={handleChange}
                       required
                       rows={6}
-                      className="w-full px-3 sm:px-4 py-3 bg-primary-800/50 border border-white/20 rounded-xl text-white placeholder-text-secondary focus:outline-none focus:border-accent-400 transition-colors duration-200 resize-none text-sm sm:text-base"
+                      className="w-full px-4 py-4 bg-primary-800/30 border border-white/20 rounded-2xl text-white placeholder-text-secondary focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/20 transition-all duration-300 text-sm sm:text-base backdrop-blur-sm"
                       placeholder="Tell us about your project, partnership interest, or any questions you have..."
                     />
                   </div>
@@ -253,6 +284,7 @@ const Contact = () => {
                     Send Message
                     <Send className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
                   </button>
+                  </div>
                 </form>
               )}
             </div>
