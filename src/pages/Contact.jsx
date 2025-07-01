@@ -38,8 +38,8 @@ const Contact = () => {
     {
       icon: Mail,
       title: 'Email',
-      value: 'ofentse@neobreed.co.za',
-      link: 'mailto:ofentse@neobreed.co.za',
+              value: 'giftmanchidi98@gmail.com',
+        link: 'mailto:giftmanchidi98@gmail.com',
       description: 'Primary contact email'
     },
     {
@@ -82,9 +82,10 @@ const Contact = () => {
             <h1 className="heading-1 mb-6">
               Get in <span className="text-gradient">Touch</span>
             </h1>
-            <p className="body-large max-w-4xl mx-auto">
-              Ready to <span className="red-accent">start your journey</span> with Neo Breed Holdings? Whether you're looking for business development services, investment opportunities, or strategic partnerships, we're here to help you achieve your goals.
-            </p>
+            <p 
+              className="body-large max-w-4xl mx-auto"
+              dangerouslySetInnerHTML={{ __html: "Ready to <span className=\"red-accent\">start your journey</span> with Neo Breed Holdings? Whether you're looking for business development services, investment opportunities, or strategic partnerships, we're here to help you achieve your goals." }}
+            />
           </div>
         </div>
       </section>

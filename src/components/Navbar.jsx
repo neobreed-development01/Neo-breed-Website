@@ -51,10 +51,8 @@ const Navbar = () => {
     { name: 'About', path: '/about' },
     { name: 'Our Companies', path: '/companies' },
     { name: 'Services', path: '/services' },
-    { name: 'Projects', path: '/projects' },
     { name: 'Investors', path: '/investors' },
     { name: 'Meet the Founder', path: '/founder' },
-    { name: 'Join Us', path: '/join-us' },
     { name: 'Contact', path: '/contact' },
   ];
 
@@ -68,13 +66,18 @@ const Navbar = () => {
         <div className="container-modern">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
-            <Link to="/" className="flex items-center space-x-2 group">
-              <div className="w-10 h-10 bg-gradient-to-r from-accent-500 to-accent-600 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
-                <span className="text-white font-bold text-xl">NB</span>
+            <Link to="/" className="flex items-center space-x-3 group">
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform duration-200 overflow-hidden border-2 border-white/10 shadow-lg">
+                <img src="/logo.jpg" alt="Neo Breed Logo" className="w-full h-full object-cover rounded-xl" />
               </div>
-              <span className="text-white font-bold text-xl hidden sm:block">
-                Neo Breed Holdings
-              </span>
+              <div className="hidden sm:block">
+                <span className="text-white font-bold text-xl block">
+                  Neo Breed Holdings
+                </span>
+                <span className="text-text-secondary text-xs">
+                  Empowering Africa's Boldest
+                </span>
+              </div>
             </Link>
 
             {/* Desktop Navigation */}

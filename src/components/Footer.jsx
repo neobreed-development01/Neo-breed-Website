@@ -10,7 +10,6 @@ const Footer = () => {
       { name: 'About', path: '/about' },
       { name: 'Our Companies', path: '/companies' },
       { name: 'Services', path: '/services' },
-      { name: 'Projects', path: '/projects' },
     ],
     resources: [
       { name: 'Investors', path: '/investors' },
@@ -33,11 +32,14 @@ const Footer = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-8">
           {/* Company Info */}
           <div className="sm:col-span-2 lg:col-span-1">
-            <div className="flex items-center space-x-2 mb-4">
-              <div className="w-8 h-8 bg-gradient-to-r from-accent-500 to-accent-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-sm">N</span>
+            <div className="flex items-center space-x-3 mb-4">
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center overflow-hidden border-2 border-white/10 shadow-lg">
+                <img src="/logo.jpg" alt="Neo Breed Logo" className="w-full h-full object-cover rounded-xl" />
               </div>
-              <span className="text-white font-bold text-lg">Neo Breed</span>
+              <div>
+                <span className="text-white font-bold text-lg block">Neo Breed Holdings</span>
+                <span className="text-text-secondary text-xs">Empowering Africa's Boldest</span>
+              </div>
             </div>
             <p className="text-text-secondary text-sm leading-relaxed mb-4">
               Empowering Africa's boldest entrepreneurs through strategic investments, innovative partnerships, and sustainable growth initiatives.
@@ -104,10 +106,10 @@ const Footer = () => {
               <div className="flex items-center space-x-2">
                 <Mail className="w-4 h-4 text-accent-400" />
                 <a
-                  href="mailto:info@neobreedholdings.com"
+                  href="mailto:giftmanchidi98@gmail.com"
                   className="text-text-secondary hover:text-accent-400 transition-colors duration-200 text-sm"
                 >
-                  info@neobreedholdings.com
+                  giftmanchidi98@gmail.com
                 </a>
               </div>
               <div className="flex items-center space-x-2">
@@ -129,14 +131,6 @@ const Footer = () => {
             <p className="text-text-secondary text-sm">
               © {currentYear} Neo Breed Holdings. All Rights Reserved.
             </p>
-            <div className="flex space-x-6 text-sm">
-              <a href="mailto:ofentse@neobreed.co.za" className="text-text-secondary hover:text-accent-400 transition-colors duration-200">
-                Contact Us
-              </a>
-              <Link to="/about" className="text-text-secondary hover:text-accent-400 transition-colors duration-200">
-                About Us
-              </Link>
-            </div>
           </div>
         </div>
       </div>

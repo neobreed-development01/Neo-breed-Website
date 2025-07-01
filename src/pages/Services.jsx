@@ -91,6 +91,54 @@ const Services = () => {
       title: 'HR Management',
       description: 'Comprehensive HR management to <span className="red-accent">attract and retain</span> top talent.',
       features: ['Recruitment', 'Employee relations', 'Performance management', 'Compliance']
+    },
+    {
+      icon: Shield,
+      title: 'Risk Management',
+      description: 'Strategic risk management solutions to <span className="red-accent">protect your business</span> and ensure sustainable growth.',
+      features: ['Risk assessment', 'Compliance monitoring', 'Insurance optimization', 'Crisis management']
+    },
+    {
+      icon: Settings,
+      title: 'Process Automation',
+      description: 'Intelligent process automation to <span className="red-accent">increase efficiency</span> and reduce operational costs.',
+      features: ['Workflow automation', 'RPA implementation', 'System integration', 'Performance monitoring']
+    },
+    {
+      icon: Target,
+      title: 'Strategic Planning',
+      description: 'Comprehensive strategic planning to <span className="red-accent">align business objectives</span> and drive long-term success.',
+      features: ['Goal setting', 'Market analysis', 'Resource planning', 'Implementation roadmap']
+    },
+    {
+      icon: TrendingUp,
+      title: 'Performance Management',
+      description: 'Advanced performance management systems to <span className="red-accent">optimize productivity</span> and drive results.',
+      features: ['KPI development', 'Performance tracking', 'Feedback systems', 'Improvement strategies']
+    },
+    {
+      icon: Users,
+      title: 'Change Management',
+      description: 'Expert change management to <span className="red-accent">facilitate smooth transitions</span> and ensure successful implementations.',
+      features: ['Stakeholder engagement', 'Communication planning', 'Training programs', 'Resistance management']
+    },
+    {
+      icon: Building,
+      title: 'Corporate Governance',
+      description: 'Robust corporate governance frameworks to <span className="red-accent">ensure compliance</span> and build stakeholder trust.',
+      features: ['Policy development', 'Board advisory', 'Compliance monitoring', 'Ethics programs']
+    },
+    {
+      icon: BarChart,
+      title: 'Financial Advisory',
+      description: 'Expert financial advisory services to <span className="red-accent">optimize financial performance</span> and support growth objectives.',
+      features: ['Financial modeling', 'Investment analysis', 'Capital structure', 'Mergers & acquisitions']
+    },
+    {
+      icon: Globe,
+      title: 'International Expansion',
+      description: 'Strategic international expansion support to <span className="red-accent">enter new markets</span> and scale globally.',
+      features: ['Market entry strategy', 'Regulatory compliance', 'Local partnerships', 'Cultural adaptation']
     }
   ];
 
@@ -103,9 +151,10 @@ const Services = () => {
             <h1 className="heading-1 mb-6">
               Our <span className="text-gradient">Services</span>
             </h1>
-            <p className="body-large max-w-4xl mx-auto">
-              We provide comprehensive business development services designed to help entrepreneurs and enterprises <span className="red-accent">scale efficiently</span> and achieve sustainable growth. Our team of specialists delivers results-driven solutions across multiple disciplines.
-            </p>
+            <p 
+              className="body-large max-w-4xl mx-auto"
+              dangerouslySetInnerHTML={{ __html: "We provide comprehensive business development services designed to help entrepreneurs and enterprises <span className=\"red-accent\">scale efficiently</span> and achieve sustainable growth. Our team of specialists delivers results-driven solutions across multiple disciplines." }}
+            />
           </div>
         </div>
       </section>
@@ -120,9 +169,10 @@ const Services = () => {
                   <service.icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                 </div>
                 <h3 className="heading-3 mb-3">{service.title}</h3>
-                <p className="text-text-secondary text-sm mb-4 leading-relaxed">
-                  {service.description}
-                </p>
+                <p 
+                  className="text-text-secondary text-sm mb-4 leading-relaxed"
+                  dangerouslySetInnerHTML={{ __html: service.description }}
+                />
                 <div className="space-y-2">
                   {service.features.map((feature, featureIndex) => (
                     <div key={featureIndex} className="flex items-start space-x-2">

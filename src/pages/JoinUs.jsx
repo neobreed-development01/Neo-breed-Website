@@ -5,13 +5,6 @@ import { ArrowRight, Users, Building, Users as Handshake, Briefcase, Target, Glo
 const JoinUs = () => {
   const opportunities = [
     {
-      title: 'Explore Careers',
-      description: 'Join our team of bold thinkers and skilled professionals',
-      icon: Briefcase,
-      link: '/join-us',
-      color: 'from-blue-500 to-blue-600'
-    },
-    {
       title: 'Submit Your Business',
       description: 'Partner with us to scale your business and access our ecosystem',
       icon: Building,
@@ -27,39 +20,6 @@ const JoinUs = () => {
     }
   ];
 
-  const departments = [
-    {
-      name: 'Client Outreach',
-      roles: ['LeadMasters', 'SalesMasters', 'AccountMasters'],
-      description: 'Building and maintaining client relationships',
-      icon: Users
-    },
-    {
-      name: 'Solutions Creation',
-      roles: ['BusinessArchitectMasters', 'BusinessAnalystMasters'],
-      description: 'Designing innovative business solutions',
-      icon: Target
-    },
-    {
-      name: 'Services',
-      roles: ['MarketingMasters', 'WebMasters', 'ITMasters', 'DataAnalyticsMasters'],
-      description: 'Delivering high-quality services',
-      icon: Zap
-    },
-    {
-      name: 'Finance',
-      roles: ['PayrollMasters', 'AccountingMasters'],
-      description: 'Managing financial operations',
-      icon: Briefcase
-    },
-    {
-      name: 'HR',
-      roles: ['HRMasters'],
-      description: 'Human resources and talent management',
-      icon: Users
-    }
-  ];
-
   const benefits = [
     {
       icon: Globe,
@@ -68,8 +28,8 @@ const JoinUs = () => {
     },
     {
       icon: Target,
-      title: 'Career Growth',
-      description: 'Rapid advancement opportunities in a fast-growing company'
+      title: 'Strategic Growth',
+      description: 'Access to our network and resources for business expansion'
     },
     {
       icon: Zap,
@@ -79,42 +39,7 @@ const JoinUs = () => {
     {
       icon: Users,
       title: 'Collaborative Environment',
-      description: 'Join a team of passionate professionals and thought leaders'
-    }
-  ];
-
-  const careers = [
-    {
-      title: 'Business Analyst',
-      department: 'Solutions Creation',
-      description: 'Analyze business processes and develop solutions',
-      requirements: ['Bachelor\'s degree in Business or related field', 'Strong analytical skills'],
-      skills: ['Excel', 'SQL', 'Business Intelligence'],
-      icon: Target
-    },
-    {
-      title: 'Marketing Manager',
-      department: 'Services',
-      description: 'Plan and execute marketing strategies',
-      requirements: ['Bachelor\'s degree in Marketing', '5+ years of marketing experience'],
-      skills: ['SEO', 'Content Marketing', 'Social Media'],
-      icon: Globe
-    },
-    {
-      title: 'Financial Analyst',
-      department: 'Finance',
-      description: 'Analyze financial data and make investment recommendations',
-      requirements: ['CFA certification', 'Strong financial modeling skills'],
-      skills: ['Financial Modeling', 'Risk Management'],
-      icon: TrendingUp
-    },
-    {
-      title: 'HR Specialist',
-      department: 'HR',
-      description: 'Manage HR functions and employee relations',
-      requirements: ['SHRM certification', '5+ years of HR experience'],
-      skills: ['HRIS', 'Talent Acquisition', 'Employee Relations'],
-      icon: Users
+      description: 'Join a network of passionate professionals and thought leaders'
     }
   ];
 
@@ -128,7 +53,7 @@ const JoinUs = () => {
               Want to be Part of Something <span className="text-gradient">Bigger</span>?
             </h1>
             <p className="body-large max-w-4xl mx-auto">
-              We're always on the lookout for bold thinkers, top talent, and ambitious builders who share our vision of empowering Africa's future through innovation, collaboration, and sustainable growth.
+              We're always on the lookout for bold thinkers, ambitious builders, and strategic partners who share our vision of empowering Africa's future through innovation, collaboration, and sustainable growth.
             </p>
           </div>
         </div>
@@ -140,11 +65,11 @@ const JoinUs = () => {
           <div className="text-center mb-16">
             <h2 className="heading-2 mb-6">How to <span className="text-gradient">Join Us</span></h2>
             <p className="body-large max-w-3xl mx-auto">
-              Whether you're looking for career opportunities, business partnerships, or strategic investments, there are multiple ways to become part of the Neo Breed ecosystem.
+              Whether you're looking for business partnerships or strategic investments, there are multiple ways to become part of the Neo Breed ecosystem.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 gap-8">
             {opportunities.map((opportunity, index) => (
               <div key={index} className="bg-glass-card p-8 rounded-2xl hover-lift text-center">
                 <div className={`w-16 h-16 bg-gradient-to-r ${opportunity.color} rounded-2xl flex items-center justify-center mx-auto mb-6`}>
@@ -158,51 +83,6 @@ const JoinUs = () => {
                   Get Started
                   <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
                 </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Career Opportunities */}
-      <section className="section-padding bg-gradient-primary">
-        <div className="container-modern">
-          <div className="text-center mb-12 sm:mb-16">
-            <h2 className="heading-2 mb-4 sm:mb-6">Career <span className="text-gradient">Opportunities</span></h2>
-            <p className="body-large max-w-3xl mx-auto px-4">
-              Join our dynamic team and be part of Africa's entrepreneurial revolution. We're looking for passionate individuals who share our vision for innovation and growth.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {careers.map((career, index) => (
-              <div key={index} className="bg-glass-card p-4 sm:p-6 rounded-2xl hover-lift">
-                <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-r from-accent-500 to-accent-600 rounded-xl flex items-center justify-center mb-4">
-                  <career.icon className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
-                </div>
-                <h3 className="heading-3 mb-2">{career.title}</h3>
-                <p className="text-accent-400 font-semibold text-sm mb-3">{career.department}</p>
-                <p className="text-text-secondary text-sm mb-4 leading-relaxed">
-                  {career.description}
-                </p>
-                <div className="space-y-2 mb-4">
-                  {career.requirements.map((requirement, reqIndex) => (
-                    <div key={reqIndex} className="flex items-center space-x-2">
-                      <CheckCircle className="w-3 h-3 text-accent-400 flex-shrink-0" />
-                      <span className="text-text-secondary text-xs sm:text-sm">{requirement}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {career.skills.map((skill, skillIndex) => (
-                    <span
-                      key={skillIndex}
-                      className="px-2 py-1 bg-accent-500/20 text-accent-400 text-xs rounded-lg"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
               </div>
             ))}
           </div>
@@ -233,35 +113,30 @@ const JoinUs = () => {
         </div>
       </section>
 
-      {/* Leadership Hierarchy */}
+      {/* Leadership */}
       <section className="section-padding bg-gradient-primary">
         <div className="container-modern">
           <div className="bg-glass-card p-8 md:p-12 rounded-3xl">
-            <h2 className="heading-2 mb-8 text-center">Career <span className="text-gradient">Progression</span></h2>
-            <div className="flex flex-col items-center space-y-6">
-              <div className="text-center">
-                <div className="w-16 h-16 bg-gradient-to-r from-accent-500 to-accent-600 rounded-full flex items-center justify-center mb-2">
-                  <span className="text-white font-bold">C</span>
-                </div>
-                <p className="text-white font-semibold">Chairman & CEO</p>
-                <p className="text-text-secondary text-sm">Ofentse Manchidi</p>
-              </div>
-              
-              <div className="flex items-center space-x-2">
-                <div className="w-2 h-2 bg-accent-400 rounded-full"></div>
-                <div className="w-2 h-2 bg-accent-400 rounded-full"></div>
-                <div className="w-2 h-2 bg-accent-400 rounded-full"></div>
-              </div>
-
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-2xl">
-                {['Executive Director', 'Head', 'Manager', 'Specialist'].map((level, index) => (
-                  <div key={index} className="text-center">
-                    <div className="w-12 h-12 bg-gradient-to-r from-primary-600 to-primary-800 rounded-full flex items-center justify-center mb-2">
-                      <span className="text-white font-bold text-sm">{level[0]}</span>
-                    </div>
-                    <p className="text-white font-semibold text-sm">{level}</p>
+            <h2 className="heading-2 mb-8 text-center">Our <span className="text-gradient">Leadership</span></h2>
+            <div className="flex flex-col items-center">
+              <div className="bg-glass-card p-8 rounded-2xl hover-lift">
+                <div className="relative mb-6">
+                  <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-white/30 shadow-2xl mx-auto bg-white/5 backdrop-blur-sm">
+                    <img 
+                      src="/Ofente.jpg" 
+                      alt="Ofentse Mokwena - Founder & CEO" 
+                      className="w-full h-full object-cover"
+                    />
                   </div>
-                ))}
+                  <div className="absolute -bottom-2 -right-2 w-10 h-10 bg-gradient-to-r from-accent-500 to-accent-600 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                    <span className="text-white font-bold text-sm">CEO</span>
+                  </div>
+                </div>
+                <h3 className="text-white font-semibold text-xl mb-2">Ofentse Manchidi</h3>
+                <p className="text-accent-400 font-semibold mb-2">Chairman & CEO</p>
+                <p className="text-text-secondary text-sm max-w-md">
+                  Visionary leader driving Neo Breed Holdings' mission to empower Africa's boldest entrepreneurs through strategic investments and innovative partnerships.
+                </p>
               </div>
             </div>
           </div>
@@ -274,7 +149,7 @@ const JoinUs = () => {
           <div className="text-center mb-16">
             <h2 className="heading-2 mb-6">Our <span className="text-gradient">Values</span> & Culture</h2>
             <p className="body-large max-w-3xl mx-auto">
-              We foster a culture of innovation, collaboration, and impact that empowers every team member to contribute to our mission.
+              We foster a culture of innovation, collaboration, and impact that empowers every partner to contribute to our mission.
             </p>
           </div>
 
@@ -298,14 +173,14 @@ const JoinUs = () => {
             </div>
 
             <div className="bg-glass-card p-8 rounded-2xl hover-lift">
-              <h3 className="heading-3 mb-6">Work Environment</h3>
+              <h3 className="heading-3 mb-6">Partnership Benefits</h3>
               <div className="space-y-4">
                 {[
-                  'Flexible and remote-friendly work options',
-                  'Continuous learning and development opportunities',
-                  'Collaborative and inclusive team culture',
-                  'Performance-based recognition and rewards',
-                  'Opportunities for rapid career advancement'
+                  'Access to our extensive network and resources',
+                  'Strategic guidance and business development support',
+                  'Collaborative opportunities with other portfolio companies',
+                  'Innovation-driven approach to problem solving',
+                  'Long-term partnership focused on mutual growth'
                 ].map((benefit, index) => (
                   <div key={index} className="flex items-start space-x-3">
                     <div className="w-2 h-2 bg-accent-400 rounded-full mt-2"></div>
@@ -326,7 +201,7 @@ const JoinUs = () => {
               Ready to <span className="text-gradient">Join the Movement</span>?
             </h2>
             <p className="body-large mb-8 max-w-2xl mx-auto">
-              Whether you're looking for career opportunities, business partnerships, or strategic investments, we invite you to be part of something bigger than yourself.
+              Whether you're looking for business partnerships or strategic investments, we invite you to be part of something bigger than yourself.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/contact" className="btn-primary group">

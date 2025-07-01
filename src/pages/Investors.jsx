@@ -123,9 +123,10 @@ const Investors = () => {
             <h1 className="heading-1 mb-6">
               <span className="text-gradient">Investors</span> & Partners
             </h1>
-            <p className="body-large max-w-4xl mx-auto">
-              Join our network of <span className="red-accent">strategic investors and partners</span> who are building Africa's future through innovative investments and collaborative partnerships. We offer unique opportunities to participate in the continent's growth story.
-            </p>
+            <p 
+              className="body-large max-w-4xl mx-auto"
+              dangerouslySetInnerHTML={{ __html: "Join our network of <span className=\"red-accent\">strategic investors and partners</span> who are building Africa's future through innovative investments and collaborative partnerships. We offer unique opportunities to participate in the continent's growth story." }}
+            />
           </div>
         </div>
       </section>

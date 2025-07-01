@@ -53,9 +53,10 @@ const Founder = () => {
             <h1 className="heading-1 mb-6">
               Meet <span className="text-gradient">Ofentse Manchidi</span>
             </h1>
-            <p className="body-large max-w-4xl mx-auto mb-8">
-              Founder, Chairman & CEO of Neo Breed Holdings. A visionary entrepreneur and <span className="red-accent">strategic leader</span> who has dedicated his career to empowering Africa's boldest entrepreneurs and building sustainable enterprises that create lasting impact.
-            </p>
+            <p 
+              className="body-large max-w-4xl mx-auto mb-8"
+              dangerouslySetInnerHTML={{ __html: "Founder, Chairman & CEO of Neo Breed Holdings. A visionary entrepreneur and <span className=\"red-accent\">strategic leader</span> who has dedicated his career to empowering Africa's boldest entrepreneurs and building sustainable enterprises that create lasting impact." }}
+            />
           </div>
         </div>
       </section>
@@ -86,8 +87,17 @@ const Founder = () => {
             </div>
 
             <div className="bg-glass-card p-6 sm:p-8 rounded-2xl">
-              <div className="w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-r from-accent-500 to-accent-600 rounded-2xl flex items-center justify-center mb-4 sm:mb-6">
-                <User className="w-10 h-10 sm:w-12 sm:h-12 text-white" />
+              <div className="relative mb-6">
+                <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-white/30 shadow-2xl mx-auto bg-white/5 backdrop-blur-sm">
+                  <img 
+                    src="/Ofente.jpg" 
+                    alt="Ofentse Mokwena - Founder & CEO" 
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="absolute -bottom-2 -right-2 w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-r from-accent-500 to-accent-600 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                  <span className="text-white font-bold text-xs sm:text-sm">CEO</span>
+                </div>
               </div>
               <h3 className="heading-3 mb-2">Ofentse Mokwena</h3>
               <p className="text-accent-400 font-semibold text-sm sm:text-base mb-4">Founder & CEO</p>
@@ -97,8 +107,8 @@ const Founder = () => {
               <div className="space-y-3">
                 <div className="flex items-center space-x-3">
                   <Mail className="w-4 h-4 text-accent-400" />
-                  <a href="mailto:ofentse@neobreed.co.za" className="text-text-secondary hover:text-accent-400 transition-colors duration-200 text-sm">
-                    ofentse@neobreed.co.za
+                  <a href="mailto:giftmanchidi98@gmail.com" className="text-text-secondary hover:text-accent-400 transition-colors duration-200 text-sm">
+                    giftmanchidi98@gmail.com
                   </a>
                 </div>
                 <div className="flex items-center space-x-3">
