@@ -1,20 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { 
-  Users, TrendingUp, DollarSign, Target, Calendar, 
+  Users, TrendingUp, DollarSign, Target, 
   ArrowRight, CheckCircle, Building, Globe, Shield,
-  Star,
   Award,
-  Zap,
   Rocket,
-  Lightbulb,
-  BarChart3,
-  Cpu,
-  Network,
-  Database,
-  Smartphone,
-  Monitor,
-  Globe2
+  BarChart3
 } from 'lucide-react';
 
 const Investors = () => {

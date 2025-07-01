@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Globe, Target, Users, TrendingUp, Award, Calendar, MapPin, User, Mail, Phone } from 'lucide-react';
+import { ArrowRight, Globe, Target, Users, TrendingUp, Award, MapPin, Mail, Phone } from 'lucide-react';
 
 const Founder = () => {
   const achievements = [

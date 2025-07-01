@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Users, Building, Users as Handshake, Briefcase, Target, Globe, Zap, CheckCircle, TrendingUp } from 'lucide-react';
+import { ArrowRight, Users, Building, Users as Handshake, Target, Globe, Zap } from 'lucide-react';
 
 const JoinUs = () => {
   const opportunities = [

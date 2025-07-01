@@ -12,20 +12,9 @@ import {
   Star,
   Rocket,
   Lightbulb,
-  CheckCircle,
-  Building,
-  Code,
-  BarChart3,
-  Briefcase,
-  Mail,
-  Phone,
-  MapPin,
-  Heart,
-  Eye,
   Brain,
   Cpu,
-  Database,
-  Network
+  Database
 } from 'lucide-react';
 
 const About = () => {

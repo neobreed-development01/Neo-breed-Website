@@ -4,9 +4,6 @@ import {
   Users, 
   TrendingUp, 
   ArrowRight, 
-  Building, 
-  Code, 
-  BarChart3, 
   Shield, 
   Globe, 
   Target, 
@@ -15,8 +12,7 @@ import {
   Star,
   Award,
   Rocket,
-  Lightbulb,
-  Briefcase
+  Lightbulb
 } from 'lucide-react';
 
 const Companies = () => {
