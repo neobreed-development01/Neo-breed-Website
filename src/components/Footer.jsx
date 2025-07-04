@@ -99,9 +99,12 @@ const Footer = () => {
             <div className="space-y-2">
               <div className="flex items-start space-x-2">
                 <MapPin className="w-4 h-4 text-accent-400 mt-0.5 flex-shrink-0" />
-                <span className="text-text-secondary text-sm">
-                  Lagos, Nigeria
-                </span>
+                <div className="text-text-secondary text-sm">
+                  <div>Johannesburg, South Africa</div>
+                  <div>Polokwane, South Africa</div>
+                  <div>Durban, South Africa</div>
+                  <div>Cape Town, South Africa</div>
+                </div>
               </div>
               <div className="flex items-center space-x-2">
                 <Mail className="w-4 h-4 text-accent-400" />

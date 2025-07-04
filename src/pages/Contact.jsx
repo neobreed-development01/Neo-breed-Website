@@ -87,7 +87,6 @@ const Contact = () => {
         <div className="container-modern relative z-10">
           <div className="text-center mb-16">
             <div className="inline-flex items-center space-x-2 bg-glass-card px-6 py-3 rounded-full mb-8 border border-green-500/20 hover:border-green-500/40 transition-all duration-300 hover:scale-105">
-              <img src="/logo.jpg" alt="Neo Breed Logo" className="w-6 h-6 object-cover rounded" />
               <span className="text-green-400 text-sm font-medium">Contact Us</span>
             </div>
             <h1 className="heading-1 mb-6">

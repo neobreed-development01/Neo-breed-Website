@@ -121,7 +121,6 @@ const Companies = () => {
         <div className="container-modern relative z-10">
           <div className="text-center mb-16">
             <div className="inline-flex items-center space-x-2 bg-glass-card px-4 py-2 rounded-full mb-6 border border-green-500/20">
-              <img src="/logo.jpg" alt="Neo Breed Logo" className="w-6 h-6 object-cover rounded" />
               <span className="text-green-400 text-sm font-medium">Our Portfolio</span>
             </div>
             <h1 
