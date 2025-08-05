@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Linkedin, Instagram, Youtube, Twitter, Mail, Phone, MapPin } from 'lucide-react';
+import { Linkedin, Instagram, Youtube, Twitter, Mail, MapPin } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -10,11 +10,11 @@ const Footer = () => {
       { name: 'About', path: '/about' },
       { name: 'Our Companies', path: '/companies' },
       { name: 'Services', path: '/services' },
+      { name: 'Contact Us', path: '/contact' },
     ],
     resources: [
       { name: 'Investors', path: '/investors' },
       { name: 'Join Us', path: '/join-us' },
-      { name: 'Contact', path: '/contact' },
       { name: 'Meet the Founder', path: '/founder' },
     ],
   };
@@ -24,108 +24,62 @@ const Footer = () => {
     { icon: Instagram, href: '#', label: 'Instagram' },
     { icon: Youtube, href: '#', label: 'YouTube' },
     { icon: Twitter, href: '#', label: 'Twitter' },
+    { icon: Mail, href: 'mailto:info@neobreed.co.za', label: 'Email' },
   ];
 
   return (
     <footer className="bg-primary-900 border-t border-white/10">
       <div className="container-modern">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-8">
-          {/* Company Info */}
-          <div className="sm:col-span-2 lg:col-span-1">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-8">
+          {/* Company Branding */}
+          <div className="flex flex-col items-center lg:items-start">
             <div className="flex items-center space-x-3 mb-4">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center overflow-hidden border-2 border-white/10 shadow-lg">
+              <div className="w-16 h-16 rounded-xl flex items-center justify-center overflow-hidden border-2 border-white/10 shadow-lg">
                 <img src="/logo.jpg" alt="Neo Breed Logo" className="w-full h-full object-cover rounded-xl" />
               </div>
               <div>
-                <span className="text-white font-bold text-lg block">Neo Breed Holdings</span>
-                <span className="text-text-secondary text-xs">Empowering Africa's Boldest</span>
+                <span className="text-white font-bold text-xl block">Neo Breed Holdings</span>
+                <span className="text-text-secondary text-sm">Empowering Africa's Boldest</span>
               </div>
             </div>
-            <p className="text-text-secondary text-sm leading-relaxed mb-4">
-              Empowering Africa's boldest entrepreneurs through strategic investments, innovative partnerships, and sustainable growth initiatives.
-            </p>
-            <div className="flex space-x-3">
-              {socialLinks.map((social, index) => (
-                <a
-                  key={index}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center hover:bg-accent-500/20 transition-colors duration-200"
-                >
-                  <social.icon className="w-4 h-4 text-white" />
-                </a>
-              ))}
-            </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Our Locations */}
           <div>
-            <h3 className="text-white font-semibold mb-4">Quick Links</h3>
-            <ul className="space-y-2">
-              {footerLinks.company.map((link, index) => (
-                <li key={index}>
-                  <Link
-                    to={link.path}
-                    className="text-text-secondary hover:text-accent-400 transition-colors duration-200 text-sm"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h3 className="text-white font-semibold mb-4">Services</h3>
-            <ul className="space-y-2">
-              {footerLinks.resources.map((link, index) => (
-                <li key={index}>
-                  <Link
-                    to={link.path}
-                    className="text-text-secondary hover:text-accent-400 transition-colors duration-200 text-sm"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h3 className="text-white font-semibold mb-4">Contact</h3>
-            <div className="space-y-2">
-              <div className="flex items-start space-x-2">
-                <MapPin className="w-4 h-4 text-accent-400 mt-0.5 flex-shrink-0" />
-                <div className="text-text-secondary text-sm">
-                  <div>Johannesburg, South Africa</div>
-                  <div>Polokwane, South Africa</div>
-                  <div>Durban, South Africa</div>
-                  <div>Cape Town, South Africa</div>
+            <h3 className="text-white font-semibold mb-4 text-center lg:text-left">Our Locations</h3>
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                { city: 'Johannesburg', region: 'Gauteng' },
+                { city: 'Cape Town', region: 'Western Cape' },
+                { city: 'Durban', region: 'KwaZulu-Natal' },
+                { city: 'Polokwane', region: 'Limpopo' }
+              ].map((location, index) => (
+                <div key={index} className="flex items-center space-x-2">
+                  <MapPin className="w-4 h-4 text-accent-400 flex-shrink-0" />
+                  <div>
+                    <div className="text-white text-sm font-medium">{location.city}</div>
+                    <div className="text-text-secondary text-xs">{location.region}</div>
+                  </div>
                 </div>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Mail className="w-4 h-4 text-accent-400" />
-                <a
-                  href="mailto:giftmanchidi98@gmail.com"
-                  className="text-text-secondary hover:text-accent-400 transition-colors duration-200 text-sm"
-                >
-                  giftmanchidi98@gmail.com
-                </a>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Phone className="w-4 h-4 text-accent-400" />
-                <a
-                  href="tel:+27791770676"
-                  className="text-text-secondary hover:text-accent-400 transition-colors duration-200 text-sm"
-                >
-                  +27 79 177 0676
-                </a>
-              </div>
+              ))}
             </div>
           </div>
+        </div>
+
+        {/* Social Media Icons */}
+        <div className="flex justify-center space-x-8 mb-12">
+          {socialLinks.map((social, index) => (
+            <a
+              key={index}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center hover:bg-accent-500/20 transition-colors duration-200 group"
+              aria-label={social.label}
+            >
+              <social.icon className="w-6 h-6 text-white group-hover:text-accent-400 transition-colors duration-200" />
+            </a>
+          ))}
         </div>
 
         {/* Bottom Bar */}

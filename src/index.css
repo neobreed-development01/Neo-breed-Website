@@ -162,4 +162,20 @@
   .mobile-nav-inactive {
     @apply text-white hover:text-accent-500;
   }
+  
+  /* Floating CTA Animation */
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+  
+  @keyframes slideUp {
+    from {
+      transform: translateY(100px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
 } 

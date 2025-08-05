@@ -1,76 +1,55 @@
-import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Clock, Send, CheckCircle } from 'lucide-react';
+import React from 'react';
+import { Mail, Phone, Clock, Send, CheckCircle, UserCheck, ArrowRight, MessageCircle, MessageSquare } from 'lucide-react';
+import { useContactForm } from '../hooks/useContactForm';
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    company: '',
-    message: '',
-    interest: ''
-  });
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // Here you would typically send the form data to your backend
-    console.log('Form submitted:', formData);
-    setIsSubmitted(true);
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      company: '',
-      message: '',
-      interest: ''
-    });
-  };
+  const {
+    formData,
+    isSubmitted,
+    isSubmitting,
+    routingInfo,
+    handleChange,
+    handleSubmit,
+    resetForm
+  } = useContactForm();
 
   const contactInfo = [
     {
       icon: Mail,
-      title: 'Email',
-              value: 'giftmanchidi98@gmail.com',
-        link: 'mailto:giftmanchidi98@gmail.com',
-      description: 'Primary contact email'
+      title: 'General Inquiries',
+      value: 'info@neobreed.co.za',
+      link: 'mailto:info@neobreed.co.za',
+      description: 'Get answers to your questions'
     },
     {
       icon: Phone,
-      title: 'Phone',
+      title: 'Book a Call',
       value: '+27 79 177 0676',
       link: 'tel:+27791770676',
-      description: 'Direct line to our team'
-    },
-    {
-      icon: MapPin,
-      title: 'Locations',
-      value: 'Johannesburg, Polokwane, Durban, Cape Town',
-      link: null,
-      description: 'Operating across South Africa'
+      description: 'Schedule your free consultation'
     },
     {
       icon: Clock,
-      title: 'Business Hours',
-      value: 'Monday - Friday: 8:00 AM - 6:00 PM',
+      title: 'Response Time',
+      value: 'Within 24 Hours Guaranteed',
       link: null,
-      description: 'South African Standard Time'
+      description: 'Monday - Friday: 8:00 AM - 6:00 PM SAST'
     }
   ];
 
   const interests = [
-    'Investment Opportunities',
-    'Business Services',
-    'Partnership',
-    'Career Opportunities',
-    'General Inquiry'
+    'Investment Partnership - Explore joint ventures and strategic investments',
+    'Business Development Services - Scale your company with our expertise',
+    'Technology Solutions - Custom software, web & mobile development',
+    'Marketing & Branding - Digital marketing and brand development',
+    'Strategic Consulting - Business optimization and growth strategies',
+    'Asset Management - Investment opportunities and portfolio management',
+    'Startup Incubation - Early-stage business development and mentoring',
+    'Enterprise Solutions - Large-scale business transformation projects',
+    'Partnership Opportunities - Collaborate with Neo Breed Holdings',
+    'Career Opportunities - Join our growing team',
+    'Media & Press Inquiries - Interview requests and media relations',
+    'General Inquiry - Other questions or information requests'
   ];
 
   return (
@@ -80,58 +59,75 @@ const Contact = () => {
         {/* Background Elements */}
         <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 to-transparent"></div>
         <div className="absolute top-20 left-10 w-32 h-32 bg-green-500/5 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-10 w-40 h-40 bg-green-500/5 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
-        <div className="absolute top-1/2 left-1/4 w-24 h-24 bg-green-500/10 rounded-full blur-2xl animate-pulse" style={{animationDelay: '2s'}}></div>
-        <div className="absolute bottom-1/3 right-1/4 w-20 h-20 bg-green-400/8 rounded-full blur-2xl animate-pulse" style={{animationDelay: '3s'}}></div>
-        
+        <div className="absolute bottom-20 right-10 w-40 h-40 bg-green-500/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+        <div className="absolute top-1/2 left-1/4 w-24 h-24 bg-green-500/10 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '2s' }}></div>
+        <div className="absolute bottom-1/3 right-1/4 w-20 h-20 bg-green-400/8 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '3s' }}></div>
+
         <div className="container-modern relative z-10">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center space-x-2 bg-glass-card px-6 py-3 rounded-full mb-8 border border-green-500/20 hover:border-green-500/40 transition-all duration-300 hover:scale-105">
-              <span className="text-green-400 text-sm font-medium">Contact Us</span>
-            </div>
-            <h1 className="heading-1 mb-6">
-              Get in <span className="text-gradient">Touch</span>
+          <div className="text-center mb-4">
+            <h1 className="heading-1">
+              Let us help you <span className="text-gradient"> to grow your business</span> 🤗
             </h1>
-            <p 
-              className="body-large max-w-4xl mx-auto"
-              dangerouslySetInnerHTML={{ __html: "Ready to <span className=\"text-green-400\">start your journey</span> with Neo Breed Holdings? Whether you're looking for business development services, investment opportunities, or strategic partnerships, we're here to help you achieve your goals." }}
-            />
           </div>
         </div>
       </section>
 
       {/* Contact Information */}
-      <section className="section-padding bg-gradient-primary">
+      <section className="section-padding-sm bg-gradient-primary">
         <div className="container-modern">
-          <div className="text-center mb-16">
-            <h2 className="heading-2 mb-6">Contact <span className="text-gradient">Information</span></h2>
-            <p className="body-large max-w-3xl mx-auto">
-              Reach out to us through any of these channels. We're here to help you succeed.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {contactInfo.map((info, index) => (
-              <div key={index} className="bg-glass-card p-8 rounded-3xl hover-lift text-center group relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-r from-green-500/5 to-green-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
-                  <div className="absolute inset-0 bg-green-500/10"></div>
-                  <info.icon className="w-8 h-8 text-white relative z-10" />
-                </div>
-                <h3 className="font-semibold text-white mb-3">{info.title}</h3>
-                {info.link ? (
-                  <a 
-                    href={info.link}
-                    className="text-green-400 hover:text-green-300 transition-colors duration-200 block mb-3 group-hover:text-white"
-                  >
-                    {info.value}
-                  </a>
-                ) : (
-                  <p className="text-green-400 mb-3 group-hover:text-white transition-colors duration-300">{info.value}</p>
-                )}
-                <p className="text-text-secondary text-sm">{info.description}</p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* Email */}
+            <div className="p-8 rounded-3xl hover-lift text-center group relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-r from-green-500/5 to-green-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
+                <div className="absolute inset-0 bg-green-500/10"></div>
+                <Mail className="w-8 h-8 text-white relative z-10" />
               </div>
-            ))}
+              <h3 className="font-semibold text-white mb-3">General Inquiries</h3>
+              <a
+                href="mailto:info@neobreed.co.za"
+                className="text-green-400 hover:text-green-300 transition-colors duration-200 block mb-3 group-hover:text-white"
+              >
+                info@neobreed.co.za
+              </a>
+              <p className="text-text-secondary text-sm">Get answers to your questions</p>
+            </div>
+
+            {/* Phone */}
+            <div className="p-8 rounded-3xl hover-lift text-center group relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-r from-green-500/5 to-green-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
+                <div className="absolute inset-0 bg-green-500/10"></div>
+                <Phone className="w-8 h-8 text-white relative z-10" />
+              </div>
+              <h3 className="font-semibold text-white mb-3">Book a Call</h3>
+              <a
+                href="tel:+27791770676"
+                className="text-green-400 hover:text-green-300 transition-colors duration-200 block mb-3 group-hover:text-white"
+              >
+                +27 79 177 0676
+              </a>
+              <p className="text-text-secondary text-sm">Schedule your free consultation</p>
+            </div>
+
+            {/* WhatsApp */}
+            <div className="p-8 rounded-3xl hover-lift text-center group relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-r from-green-500/5 to-green-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
+                <div className="absolute inset-0 bg-green-500/10"></div>
+                <MessageCircle className="w-8 h-8 text-white relative z-10" />
+              </div>
+              <h3 className="font-semibold text-white mb-3">WhatsApp Chat</h3>
+              <a
+                href="https://wa.me/27791770676?text=Hi%20Neo%20Breed%20Holdings,%20I'm%20interested%20in%20learning%20more%20about%20your%20services."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-green-400 hover:text-green-300 transition-colors duration-200 block mb-3 group-hover:text-white"
+              >
+                Chat with us
+              </a>
+              <p className="text-text-secondary text-sm">Quick responses & real-time support</p>
+            </div>
           </div>
         </div>
       </section>
@@ -140,243 +136,211 @@ const Contact = () => {
       <section className="section-padding bg-gradient-primary">
         <div className="container-modern">
           <div className="text-center mb-16">
-            <h2 className="heading-2 mb-6">Send Us a <span className="text-gradient">Message</span></h2>
-            <p className="body-large max-w-2xl mx-auto text-text-secondary">
-              Tell us about your project, partnership interest, or any questions you have. We'll get back to you within 24 hours.
-            </p>
+            <h2 className="heading-2 mb-6">Get Your <span className="text-gradient">Free Consultation</span></h2>
           </div>
-          
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
-            {/* Form */}
-            <div className="lg:col-span-2">
-              {isSubmitted ? (
-                <div className="bg-glass-card p-8 sm:p-12 rounded-3xl text-center relative overflow-hidden">
-                  <div className="absolute top-6 right-6 w-16 h-16 bg-green-500/8 rounded-full blur-xl animate-pulse"></div>
-                  <div className="absolute bottom-6 left-6 w-12 h-12 bg-green-400/6 rounded-full blur-lg animate-pulse" style={{animationDelay: '1s'}}></div>
-                  <div className="relative z-10">
-                    <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                      <CheckCircle className="w-8 h-8 text-white" />
-                    </div>
-                    <h3 className="heading-3 mb-4">Message Sent Successfully!</h3>
-                    <p className="text-text-secondary mb-8">
-                      Thank you for reaching out. We'll get back to you within 24 hours.
-                    </p>
-                    <button
-                      onClick={() => setIsSubmitted(false)}
-                      className="btn-primary group"
-                    >
-                      Send Another Message
-                      <Send className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="bg-glass-card p-8 rounded-3xl space-y-6 relative overflow-hidden">
-                  <div className="absolute top-6 right-6 w-16 h-16 bg-green-500/8 rounded-full blur-xl animate-pulse"></div>
-                  <div className="absolute bottom-6 left-6 w-12 h-12 bg-green-400/6 rounded-full blur-lg animate-pulse" style={{animationDelay: '1s'}}></div>
-                  <div className="relative z-10 space-y-6">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                    <div>
-                      <label htmlFor="name" className="block text-white font-medium mb-2">
-                        Full Name *
-                      </label>
-                      <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-4 py-4 bg-primary-800/30 border border-white/20 rounded-2xl text-white placeholder-text-secondary focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/20 transition-all duration-300 text-sm sm:text-base backdrop-blur-sm"
-                        placeholder="Enter your full name"
-                      />
-                    </div>
-                    
-                    <div>
-                      <label htmlFor="email" className="block text-white font-medium mb-2">
-                        Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-4 py-4 bg-primary-800/30 border border-white/20 rounded-2xl text-white placeholder-text-secondary focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/20 transition-all duration-300 text-sm sm:text-base backdrop-blur-sm"
-                        placeholder="Enter your email address"
-                      />
-                    </div>
-                  </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                    <div>
-                      <label htmlFor="phone" className="block text-white font-medium mb-2">
-                        Phone Number
-                      </label>
-                      <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        className="w-full px-4 py-4 bg-primary-800/30 border border-white/20 rounded-2xl text-white placeholder-text-secondary focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/20 transition-all duration-300 text-sm sm:text-base backdrop-blur-sm"
-                        placeholder="Enter your phone number"
-                      />
-                    </div>
-                    
-                    <div>
-                      <label htmlFor="company" className="block text-white font-medium mb-2">
-                        Company
-                      </label>
-                      <input
-                        type="text"
-                        id="company"
-                        name="company"
-                        value={formData.company}
-                        onChange={handleChange}
-                        className="w-full px-4 py-4 bg-primary-800/30 border border-white/20 rounded-2xl text-white placeholder-text-secondary focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/20 transition-all duration-300 text-sm sm:text-base backdrop-blur-sm"
-                        placeholder="Enter your company name"
-                      />
-                    </div>
-                  </div>
+          <div className="max-w-4xl mx-auto">
+            <div className="grid lg:grid-cols-1 gap-8 lg:gap-12">
+              {/* Form */}
+              <div className="lg:col-span-1">
+                {isSubmitted ? (
+                  <div className="bg-glass-card p-8 sm:p-12 rounded-3xl text-center relative overflow-hidden">
+                    <div className="absolute top-6 right-6 w-16 h-16 bg-green-500/8 rounded-full blur-xl animate-pulse"></div>
+                    <div className="absolute bottom-6 left-6 w-12 h-12 bg-green-400/6 rounded-full blur-lg animate-pulse" style={{ animationDelay: '1s' }}></div>
+                    <div className="relative z-10">
+                      <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <CheckCircle className="w-8 h-8 text-white" />
+                      </div>
+                      <h3 className="heading-3 mb-4">Your Request Has Been Routed Successfully!</h3>
 
-                  <div>
-                    <label htmlFor="interest" className="block text-white font-medium mb-2">
-                      Area of Interest *
-                    </label>
-                    <select
-                      id="interest"
-                      name="interest"
-                      value={formData.interest}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-4 bg-primary-800/30 border border-white/20 rounded-2xl text-white placeholder-text-secondary focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/20 transition-all duration-300 text-sm sm:text-base backdrop-blur-sm"
-                    >
-                      <option value="">Select an area of interest</option>
-                      {interests.map((interest, index) => (
-                        <option key={index} value={interest}>{interest}</option>
-                      ))}
-                    </select>
-                  </div>
+                      {routingInfo && (
+                        <div className="bg-primary-800/30 p-6 rounded-2xl mb-6 text-left">
+                          <h4 className="font-semibold text-white mb-4 flex items-center">
+                            <UserCheck className="w-5 h-5 text-green-400 mr-2" />
+                            Your inquiry has been assigned to:
+                          </h4>
+                          <div className="space-y-2 text-sm">
+                            <p><span className="text-green-400">Department:</span> <span className="text-white">{routingInfo.department}</span></p>
+                            <p><span className="text-green-400">Specialist:</span> <span className="text-white">{routingInfo.specialist}</span></p>
+                            <p><span className="text-green-400">Email:</span> <span className="text-white">{routingInfo.email}</span></p>
+                            <p><span className="text-green-400">Next Step:</span> <span className="text-white">{routingInfo.nextStep}</span></p>
+                          </div>
+                        </div>
+                      )}
 
-                  <div>
-                    <label htmlFor="message" className="block text-white font-medium mb-2">
-                      Message *
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      rows={6}
-                      className="w-full px-4 py-4 bg-primary-800/30 border border-white/20 rounded-2xl text-white placeholder-text-secondary focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/20 transition-all duration-300 text-sm sm:text-base backdrop-blur-sm"
-                      placeholder="Tell us about your project, partnership interest, or any questions you have..."
-                    />
-                  </div>
+                      <p className="text-text-secondary mb-8">
+                        Our {routingInfo?.specialist || 'specialist'} will contact you within 24 hours to schedule your free consultation and discuss how we can help achieve your goals.
+                      </p>
 
-                  <button
-                    type="submit"
-                    className="btn-primary w-full group"
-                  >
-                    Send Message
-                    <Send className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
-                  </button>
+                      <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button
+                          onClick={resetForm}
+                          className="btn-secondary group"
+                        >
+                          Submit Another Request
+                          <Send className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
+                        </button>
+                        <a
+                          href={`mailto:${routingInfo?.email || 'info@neobreed.co.za'}?subject=Follow-up: ${formData.interest || 'General Inquiry'}`}
+                          className="btn-primary group"
+                        >
+                          Contact Direct
+                          <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
+                        </a>
+                      </div>
+                    </div>
                   </div>
-                </form>
-              )}
-            </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="bg-white p-8 rounded-3xl space-y-6 relative overflow-hidden shadow-2xl">
+                    <div className="absolute top-6 right-6 w-16 h-16 bg-green-500/8 rounded-full blur-xl animate-pulse"></div>
+                    <div className="absolute bottom-6 left-6 w-12 h-12 bg-green-400/6 rounded-full blur-lg animate-pulse" style={{ animationDelay: '1s' }}></div>
+                    <div className="relative z-10 space-y-6">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                        <div>
+                          <label htmlFor="name" className="block text-gray-700 font-medium mb-2">
+                            Full Name *
+                          </label>
+                          <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            value={formData.name}
+                            onChange={handleChange}
+                            required
+                            className="w-full px-4 py-4 bg-gray-50 border border-gray-300 rounded-2xl text-gray-900 placeholder-gray-500 focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/20 transition-all duration-300 text-sm sm:text-base"
+                            placeholder="Enter your full name"
+                          />
+                        </div>
 
-            {/* Additional Info */}
-            <div className="space-y-8">
-              <div className="bg-glass-card p-8 rounded-2xl">
-                <h3 className="heading-3 mb-6">What Happens Next?</h3>
-                <div className="space-y-4">
-                  <div className="flex items-start space-x-3">
-                    <div className="w-6 h-6 bg-gradient-to-r from-accent-500 to-accent-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <span className="text-white font-bold text-sm">1</span>
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-white mb-1">Initial Response</h4>
-                      <p className="text-text-secondary text-sm">We'll respond within 24 hours to discuss your inquiry</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start space-x-3">
-                    <div className="w-6 h-6 bg-gradient-to-r from-accent-500 to-accent-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <span className="text-white font-bold text-sm">2</span>
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-white mb-1">Discovery Call</h4>
-                      <p className="text-text-secondary text-sm">Schedule a detailed discussion about your needs and our solutions</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start space-x-3">
-                    <div className="w-6 h-6 bg-gradient-to-r from-accent-500 to-accent-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <span className="text-white font-bold text-sm">3</span>
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-white mb-1">Proposal & Partnership</h4>
-                      <p className="text-text-secondary text-sm">Receive a tailored proposal and begin our partnership journey</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                        <div>
+                          <label htmlFor="email" className="block text-gray-700 font-medium mb-2">
+                            Email Address *
+                          </label>
+                          <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value={formData.email}
+                            onChange={handleChange}
+                            required
+                            className="w-full px-4 py-4 bg-gray-50 border border-gray-300 rounded-2xl text-gray-900 placeholder-gray-500 focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/20 transition-all duration-300 text-sm sm:text-base"
+                            placeholder="Enter your email address"
+                          />
+                        </div>
+                      </div>
 
-              <div className="bg-glass-card p-8 rounded-2xl">
-                <h3 className="heading-3 mb-6">Why Choose Neo Breed?</h3>
-                <div className="space-y-3">
-                  <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-accent-400 rounded-full mt-2 flex-shrink-0"></div>
-                    <p className="text-text-secondary text-sm">Dual-engine business model for sustainable growth</p>
-                  </div>
-                  <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-accent-400 rounded-full mt-2 flex-shrink-0"></div>
-                    <p className="text-text-secondary text-sm">Pan-African vision with local expertise</p>
-                  </div>
-                  <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-accent-400 rounded-full mt-2 flex-shrink-0"></div>
-                    <p className="text-text-secondary text-sm">Comprehensive service offerings and solutions</p>
-                  </div>
-                  <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-accent-400 rounded-full mt-2 flex-shrink-0"></div>
-                    <p className="text-text-secondary text-sm">Proven track record of delivering results</p>
-                  </div>
-                </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                        <div>
+                          <label htmlFor="phone" className="block text-gray-700 font-medium mb-2">
+                            Phone Number
+                          </label>
+                          <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            value={formData.phone}
+                            onChange={handleChange}
+                            className="w-full px-4 py-4 bg-gray-50 border border-gray-300 rounded-2xl text-gray-900 placeholder-gray-500 focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/20 transition-all duration-300 text-sm sm:text-base"
+                            placeholder="Enter your phone number"
+                          />
+                        </div>
+
+                        <div>
+                          <label htmlFor="company" className="block text-gray-700 font-medium mb-2">
+                            Company
+                          </label>
+                          <input
+                            type="text"
+                            id="company"
+                            name="company"
+                            value={formData.company}
+                            onChange={handleChange}
+                            className="w-full px-4 py-4 bg-gray-50 border border-gray-300 rounded-2xl text-gray-900 placeholder-gray-500 focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/20 transition-all duration-300 text-sm sm:text-base"
+                            placeholder="Enter your company name"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label htmlFor="interest" className="block text-gray-700 font-medium mb-2">
+                          Area of Interest *
+                        </label>
+                        <select
+                          id="interest"
+                          name="interest"
+                          value={formData.interest}
+                          onChange={handleChange}
+                          required
+                          className="w-full px-4 py-4 bg-gray-50 border border-gray-300 rounded-2xl text-gray-900 focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/20 transition-all duration-300 text-sm sm:text-base"
+                        >
+                          <option value="">Select an area of interest</option>
+                          {interests.map((interest, index) => (
+                            <option key={index} value={interest}>{interest}</option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label htmlFor="message" className="block text-gray-700 font-medium mb-2">
+                          Message *
+                        </label>
+                        <textarea
+                          id="message"
+                          name="message"
+                          value={formData.message}
+                          onChange={handleChange}
+                          required
+                          rows={6}
+                          className="w-full px-4 py-4 bg-gray-50 border border-gray-300 rounded-2xl text-gray-900 placeholder-gray-500 focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/20 transition-all duration-300 text-sm sm:text-base"
+                          placeholder="Tell us about your project, partnership interest, or any questions you have..."
+                        />
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="btn-primary w-full group disabled:opacity-50 disabled:cursor-not-allowed"
+                      >
+                        {isSubmitting ? 'Submitting...' : 'Get My Free Consultation'}
+                        <Send className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
+                      </button>
+                    </div>
+                  </form>
+                )}
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Office Locations */}
-      <section className="section-padding bg-gradient-primary">
-        <div className="container-modern">
-          <div className="text-center mb-16">
-            <h2 className="heading-2 mb-6">Our <span className="text-gradient">Locations</span></h2>
-            <p className="body-large max-w-3xl mx-auto">
-              Operating across major cities in South Africa to serve our clients and partners effectively.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { city: 'Johannesburg', region: 'Gauteng', description: 'Main headquarters and operations center' },
-              { city: 'Cape Town', region: 'Western Cape', description: 'Regional office and service hub' },
-              { city: 'Durban', region: 'KwaZulu-Natal', description: 'Coastal operations and client services' },
-              { city: 'Polokwane', region: 'Limpopo', description: 'Northern region development center' }
-            ].map((location, index) => (
-              <div key={index} className="bg-glass-card p-6 rounded-2xl hover-lift text-center">
-                <div className="w-12 h-12 bg-gradient-to-r from-accent-500 to-accent-600 rounded-xl flex items-center justify-center mx-auto mb-4">
-                  <MapPin className="w-6 h-6 text-white" />
+          {/* What Happens Next - Full Width Section */}
+          <div className="mt-16 max-w-5xl mx-auto">
+            <div className="p-8 lg:p-12">
+              <h3 className="heading-3 mb-8 text-center">What Happens Next?</h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+                <div className="text-center">
+                  <div className="w-12 h-12 bg-gradient-to-r from-accent-500 to-accent-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span className="text-white font-bold text-lg">1</span>
+                  </div>
+                  <h4 className="font-semibold text-white mb-3">Initial Response</h4>
+                  <p className="text-text-secondary text-sm">We'll respond within 24 hours to discuss your inquiry</p>
                 </div>
-                <h3 className="font-semibold text-white mb-1">{location.city}</h3>
-                <p className="text-accent-400 text-sm mb-2">{location.region}</p>
-                <p className="text-text-secondary text-sm">{location.description}</p>
+
+                <div className="text-center">
+                  <div className="w-12 h-12 bg-gradient-to-r from-accent-500 to-accent-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span className="text-white font-bold text-lg">2</span>
+                  </div>
+                  <h4 className="font-semibold text-white mb-3">Discovery Call</h4>
+                  <p className="text-text-secondary text-sm">Schedule a detailed discussion about your needs and our solutions</p>
+                </div>
+
+                <div className="text-center">
+                  <div className="w-12 h-12 bg-gradient-to-r from-accent-500 to-accent-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span className="text-white font-bold text-lg">3</span>
+                  </div>
+                  <h4 className="font-semibold text-white mb-3">Proposal & Partnership</h4>
+                  <p className="text-text-secondary text-sm">Receive a tailored proposal and begin our partnership journey</p>
+                </div>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
