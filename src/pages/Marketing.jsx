@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   TrendingUp,
-  Users,
   DollarSign,
   UserCheck,
   Megaphone,
@@ -11,8 +10,6 @@ import {
   Heart,
   Award,
   CheckCircle,
-  Shield,
-  Clock,
   Target
 } from 'lucide-react';
 
@@ -21,104 +18,90 @@ const Marketing = () => {
     {
       icon: TrendingUp,
       title: 'Project Management',
-      description: 'We plan, execute, and manage complex cross-departmental projects from start to finish—ensuring timely delivery, strategic alignment, and efficient use of resources.',
+      description: 'End-to-end project planning and execution with strategic alignment and resource optimization.',
       features: [
-        'Cross-departmental Project Planning',
-        'Strategic Alignment & Coordination',
+        'Cross-departmental Planning',
         'Resource Optimization',
         'Timeline Management',
-        'Risk Assessment & Mitigation',
-        'Performance Monitoring & Reporting'
+        'Performance Monitoring'
       ],
-      color: 'from-blue-600 to-blue-700',
-      gradient: 'from-blue-600/20 to-blue-700/20'
+      color: 'from-lime-400 to-green-500',
+      gradient: 'from-lime-400/20 to-green-500/20'
     },
     {
       icon: Target,
-      title: 'Entrepreneurship',
-      description: 'We identify growth opportunities, design bold initiatives, and execute strategies that drive sustainable success in fast-evolving markets.',
+      title: 'Business Strategy',
+      description: 'Growth opportunity identification and strategic initiative design for sustainable success.',
       features: [
-        'Growth Opportunity Identification',
+        'Growth Opportunity Analysis',
         'Strategic Initiative Design',
-        'Market Analysis & Research',
-        'Innovation Strategy Development',
-        'Sustainable Growth Planning',
-        'Market Adaptation Strategies'
+        'Market Research',
+        'Innovation Strategy'
       ],
-      color: 'from-green-500 to-green-600',
-      gradient: 'from-green-500/20 to-green-600/20'
+      color: 'from-lime-300 to-green-400',
+      gradient: 'from-lime-300/20 to-green-400/20'
     },
     {
       icon: DollarSign,
-      title: 'Financial Management',
-      description: 'We oversee budgeting, forecasting, and financial strategy to maximize resource efficiency and support long-term business resilience.',
+      title: 'Financial Planning',
+      description: 'Budget management, forecasting, and financial strategy for long-term business resilience.',
       features: [
-        'Budget Planning & Management',
+        'Budget Planning',
         'Financial Forecasting',
-        'Resource Efficiency Optimization',
-        'Financial Strategy Development',
-        'Risk Management',
-        'Long-term Resilience Planning'
+        'Resource Efficiency',
+        'Risk Management'
       ],
       color: 'from-lime-500 to-green-500',
       gradient: 'from-lime-500/20 to-green-500/20'
     },
     {
       icon: UserCheck,
-      title: 'Sales Negotiation',
-      description: 'We lead value-based sales negotiations that build trust, address objections, and close deals that deliver high returns for your business.',
+      title: 'Sales Strategy',
+      description: 'Value-based negotiations and relationship building that close deals and maximize ROI.',
       features: [
-        'Value-based Negotiation Strategies',
-        'Trust Building Techniques',
-        'Objection Handling',
-        'Deal Closing Optimization',
-        'Relationship Management',
-        'ROI Maximization'
+        'Negotiation Strategies',
+        'Trust Building',
+        'Deal Closing',
+        'Relationship Management'
       ],
       color: 'from-gray-800 to-black',
       gradient: 'from-gray-800/20 to-black/20'
     },
     {
       icon: Megaphone,
-      title: 'Marketing Campaigns',
-      description: 'We design and run data-driven marketing campaigns that boost brand visibility, deepen customer engagement, and accelerate business growth.',
+      title: 'Digital Marketing',
+      description: 'Data-driven campaigns that boost brand visibility and accelerate business growth.',
       features: [
-        'Data-driven Campaign Development',
-        'Brand Visibility Enhancement',
-        'Customer Engagement Strategies',
-        'Multi-channel Marketing',
-        'Performance Analytics',
-        'Growth Acceleration Tactics'
+        'Campaign Development',
+        'Brand Visibility',
+        'Customer Engagement',
+        'Performance Analytics'
       ],
       color: 'from-lime-600 to-green-600',
       gradient: 'from-lime-600/20 to-green-600/20'
     },
     {
       icon: Mic,
-      title: 'Public Speaking Expertise',
-      description: 'We deliver training and support to sharpen presentation skills—ensuring clear, confident, and compelling communication with stakeholders.',
+      title: 'Communication Training',
+      description: 'Presentation skills training for clear, confident stakeholder communication.',
       features: [
-        'Presentation Skills Training',
+        'Presentation Skills',
         'Stakeholder Communication',
         'Confidence Building',
-        'Message Clarity Enhancement',
-        'Audience Engagement Techniques',
-        'Executive Presence Development'
+        'Executive Presence'
       ],
       color: 'from-gray-700 to-gray-900',
       gradient: 'from-gray-700/20 to-gray-900/20'
     },
     {
       icon: Heart,
-      title: 'Interpersonal Skills',
-      description: 'We foster collaborative, trust-based relationships across teams and stakeholders to improve communication, alignment, and execution.',
+      title: 'Team Collaboration',
+      description: 'Building trust-based relationships to improve communication and execution.',
       features: [
-        'Team Collaboration Enhancement',
-        'Trust-based Relationship Building',
+        'Team Enhancement',
+        'Relationship Building',
         'Communication Improvement',
-        'Stakeholder Alignment',
-        'Conflict Resolution',
-        'Execution Optimization'
+        'Conflict Resolution'
       ],
       color: 'from-green-500 to-lime-500',
       gradient: 'from-green-500/20 to-lime-500/20'
@@ -126,14 +109,12 @@ const Marketing = () => {
     {
       icon: Award,
       title: 'Brand Development',
-      description: 'We develop cohesive brand strategies that clarify your identity, differentiate your offering, and elevate your presence across all platforms.',
+      description: 'Cohesive brand strategies that clarify identity and elevate market presence.',
       features: [
-        'Brand Identity Clarification',
-        'Competitive Differentiation',
+        'Brand Identity',
+        'Competitive Positioning',
         'Multi-platform Presence',
-        'Brand Strategy Development',
-        'Visual Identity Design',
-        'Brand Positioning & Messaging'
+        'Visual Design'
       ],
       color: 'from-slate-700 to-black',
       gradient: 'from-slate-700/20 to-black/20'
@@ -189,29 +170,29 @@ const Marketing = () => {
       </section>
 
       {/* Services Grid */}
-      <section className="pt-4 pb-4 sm:pt-6 sm:pb-6 md:pt-8 md:pb-8 lg:pt-10 lg:pb-10 bg-gradient-primary">
+      <section className="pt-8 pb-8 sm:pt-12 sm:pb-12 md:pt-16 md:pb-16 lg:pt-20 lg:pb-20 bg-gradient-primary">
         <div className="container-modern">
-          <div className="text-center mb-6">
-            <h2 className="heading-2 mb-3">Our Marketing <span className="text-gradient">Expertise</span></h2>
+          <div className="text-center mb-12">
+            <h2 className="heading-2 mb-6">Our Marketing <span className="text-gradient">Expertise</span></h2>
             <p className="body-large max-w-2xl mx-auto text-text-secondary">
               Comprehensive marketing and business development solutions designed to accelerate your growth
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10 max-w-7xl mx-auto">
             {services.map((service, index) => (
-              <div key={index} className="bg-glass-card p-6 rounded-3xl border border-white/10 hover:border-lime-400/30 hover-lift transition-all duration-300 group">
+              <div key={index} className="bg-glass-card p-8 rounded-3xl border border-white/10 hover:border-lime-400/30 hover-lift transition-all duration-300 group">
                 <div className={`w-16 h-16 bg-gradient-to-r ${service.color} rounded-2xl flex items-center justify-center mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300`}>
                   <div className="absolute inset-0 bg-lime-500/10"></div>
                   <service.icon className="w-8 h-8 text-white relative z-10" />
                 </div>
                 <h3 className="heading-3 mb-4 text-lg">{service.title}</h3>
                 <p className="text-text-secondary mb-6 leading-relaxed text-sm">{service.description}</p>
-                <div className="space-y-2">
+                <div className="space-y-3">
                   {service.features.map((feature, featureIndex) => (
                     <div key={featureIndex} className="flex items-center space-x-3">
-                      <CheckCircle className="w-3 h-3 text-lime-400 flex-shrink-0" />
-                      <span className="text-text-secondary text-xs">{feature}</span>
+                      <CheckCircle className="w-4 h-4 text-lime-400 flex-shrink-0" />
+                      <span className="text-text-secondary text-sm">{feature}</span>
                     </div>
                   ))}
                 </div>
@@ -255,7 +236,7 @@ const Marketing = () => {
             </div>
 
             <div className="text-center group">
-              <div className="w-20 h-20 bg-gradient-to-r from-gray-700 to-black rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
+              <div className="w-20 h-20 bg-gradient-to-r from-green-500 to-lime-500 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
                 <div className="absolute inset-0 bg-gray-700/10"></div>
                 <TrendingUp className="w-10 h-10 text-white relative z-10" />
               </div>

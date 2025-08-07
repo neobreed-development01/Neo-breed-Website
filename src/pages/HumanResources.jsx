@@ -8,8 +8,6 @@ import {
   Calculator,
   UserPlus,
   CheckCircle,
-  Shield,
-  Clock,
   Award
 } from 'lucide-react';
 
@@ -77,29 +75,6 @@ const HumanResources = () => {
     }
   ];
 
-  const benefits = [
-    {
-      icon: Shield,
-      title: 'Compliance Assurance',
-      description: 'Full adherence to labour laws and regulatory requirements'
-    },
-    {
-      icon: Clock,
-      title: 'Efficient Processing',
-      description: 'Streamlined HR processes that save time and reduce costs'
-    },
-    {
-      icon: Users,
-      title: 'Expert Management',
-      description: 'Professional HR specialists with extensive industry experience'
-    },
-    {
-      icon: Award,
-      title: 'Quality Delivery',
-      description: 'Consistent, reliable service delivery with measurable results'
-    }
-  ];
-
   return (
     <div className="min-h-screen pt-20">
       {/* Animated Header Section */}
@@ -107,14 +82,10 @@ const HumanResources = () => {
         {/* Dynamic Background Animation */}
         <div className="absolute inset-0">
           {/* Floating geometric shapes */}
-          <div className="absolute top-10 left-10 w-20 h-20 bg-blue-400/30 rounded-full blur-xl animate-pulse"></div>
-          <div className="absolute top-32 right-20 w-16 h-16 bg-purple-400/25 rounded-full blur-lg animate-bounce" style={{ animationDelay: '0.5s', animationDuration: '3s' }}></div>
-          <div className="absolute bottom-20 left-1/4 w-12 h-12 bg-green-400/35 rounded-full blur-md animate-pulse" style={{ animationDelay: '1s' }}></div>
-          <div className="absolute top-1/2 right-1/3 w-8 h-8 bg-yellow-400/30 rounded-full blur-sm animate-bounce" style={{ animationDelay: '1.5s', animationDuration: '2.5s' }}></div>
-
-          {/* Animated lines/connections */}
-          <div className="absolute top-1/4 left-1/4 w-32 h-0.5 bg-gradient-to-r from-blue-400/40 to-transparent animate-pulse transform rotate-45"></div>
-          <div className="absolute bottom-1/3 right-1/4 w-24 h-0.5 bg-gradient-to-l from-purple-400/35 to-transparent animate-pulse transform -rotate-45" style={{ animationDelay: '0.8s' }}></div>
+          <div className="absolute top-10 left-10 w-20 h-20 bg-lime-400/30 rounded-full blur-xl animate-pulse"></div>
+          <div className="absolute top-32 right-20 w-16 h-16 bg-green-400/25 rounded-full blur-lg animate-bounce" style={{ animationDelay: '0.5s', animationDuration: '3s' }}></div>
+          <div className="absolute bottom-20 left-1/4 w-12 h-12 bg-lime-300/35 rounded-full blur-md animate-pulse" style={{ animationDelay: '1s' }}></div>
+          <div className="absolute top-1/2 right-1/3 w-8 h-8 bg-green-300/30 rounded-full blur-sm animate-bounce" style={{ animationDelay: '1.5s', animationDuration: '2.5s' }}></div>
         </div>
 
         <div className="container-modern relative z-10">
@@ -123,15 +94,14 @@ const HumanResources = () => {
             {/* Animated main heading */}
             <div className="mb-8 animate-slide-up" style={{ animationDelay: '0.3s' }}>
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-4">
-                <span className="inline-block text-white hover:scale-105 transition-transform duration-300">Streamline</span>{' '}
-                <span className="inline-block bg-gradient-to-r from-blue-400 via-purple-500 to-green-400 bg-clip-text text-transparent animate-pulse">Your</span>{' '}
-                <span className="inline-block text-white hover:scale-105 transition-transform duration-300">Workforce</span>
+                <span className="inline-block text-white hover:scale-105 transition-transform duration-300">HR</span>{' '}
+                <span className="inline-block bg-gradient-to-r from-lime-400 via-green-500 to-lime-300 bg-clip-text text-transparent animate-pulse">Excellence</span>
               </h1>
               <div className="relative">
                 <h2 className="text-2xl md:text-3xl text-text-secondary font-light">
                   Expert HR Administration & Compliance Solutions
                 </h2>
-                <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full animate-pulse"></div>
+                <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-lime-400 to-green-400 rounded-full animate-pulse"></div>
               </div>
             </div>
 
@@ -160,9 +130,9 @@ const HumanResources = () => {
 
           <div className="grid md:grid-cols-2 gap-12 max-w-7xl mx-auto">
             {services.map((service, index) => (
-              <div key={index} className="bg-glass-card p-8 rounded-3xl border border-white/10 hover:border-blue-500/20 hover-lift transition-all duration-300 group">
-                <div className={`w-16 h-16 bg-gradient-to-r ${service.color} rounded-2xl flex items-center justify-center mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300`}>
-                  <div className="absolute inset-0 bg-blue-500/10"></div>
+              <div key={index} className="bg-glass-card p-8 rounded-3xl border border-white/10 hover:border-lime-500/20 hover-lift transition-all duration-300 group">
+                <div className={`w-16 h-16 bg-gradient-to-r from-lime-400 to-green-500 rounded-2xl flex items-center justify-center mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300`}>
+                  <div className="absolute inset-0 bg-lime-500/10"></div>
                   <service.icon className="w-8 h-8 text-white relative z-10" />
                 </div>
                 <h3 className="heading-3 mb-4">{service.title}</h3>
@@ -170,7 +140,7 @@ const HumanResources = () => {
                 <div className="space-y-3">
                   {service.features.map((feature, featureIndex) => (
                     <div key={featureIndex} className="flex items-center space-x-3">
-                      <CheckCircle className="w-4 h-4 text-blue-400 flex-shrink-0" />
+                      <CheckCircle className="w-4 h-4 text-lime-400 flex-shrink-0" />
                       <span className="text-text-secondary text-sm">{feature}</span>
                     </div>
                   ))}
@@ -193,8 +163,8 @@ const HumanResources = () => {
 
           <div className="grid md:grid-cols-4 gap-8">
             <div className="text-center group">
-              <div className="w-20 h-20 bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
-                <div className="absolute inset-0 bg-blue-600/10"></div>
+              <div className="w-20 h-20 bg-gradient-to-r from-lime-400 to-green-500 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
+                <div className="absolute inset-0 bg-lime-500/10"></div>
                 <Users className="w-10 h-10 text-white relative z-10" />
               </div>
               <h3 className="heading-3 mb-3">Assessment</h3>
@@ -204,8 +174,8 @@ const HumanResources = () => {
             </div>
 
             <div className="text-center group">
-              <div className="w-20 h-20 bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
-                <div className="absolute inset-0 bg-blue-600/10"></div>
+              <div className="w-20 h-20 bg-gradient-to-r from-lime-400 to-green-500 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
+                <div className="absolute inset-0 bg-lime-500/10"></div>
                 <FileText className="w-10 h-10 text-white relative z-10" />
               </div>
               <h3 className="heading-3 mb-3">Planning</h3>
@@ -215,8 +185,8 @@ const HumanResources = () => {
             </div>
 
             <div className="text-center group">
-              <div className="w-20 h-20 bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
-                <div className="absolute inset-0 bg-blue-600/10"></div>
+              <div className="w-20 h-20 bg-gradient-to-r from-lime-400 to-green-500 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
+                <div className="absolute inset-0 bg-lime-500/10"></div>
                 <CheckCircle className="w-10 h-10 text-white relative z-10" />
               </div>
               <h3 className="heading-3 mb-3">Implementation</h3>
@@ -226,8 +196,8 @@ const HumanResources = () => {
             </div>
 
             <div className="text-center group">
-              <div className="w-20 h-20 bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
-                <div className="absolute inset-0 bg-blue-600/10"></div>
+              <div className="w-20 h-20 bg-gradient-to-r from-lime-400 to-green-500 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
+                <div className="absolute inset-0 bg-lime-500/10"></div>
                 <Award className="w-10 h-10 text-white relative z-10" />
               </div>
               <h3 className="heading-3 mb-3">Support</h3>
@@ -245,7 +215,7 @@ const HumanResources = () => {
           <div className="text-center">
             <Link
               to="/contact"
-              className="group inline-flex items-center justify-center bg-gradient-to-r from-blue-500 via-purple-600 to-blue-600 text-white px-12 py-6 rounded-3xl font-bold text-xl transition-all duration-500 hover:scale-110 hover:shadow-2xl hover:shadow-blue-500/30 relative overflow-hidden animate-pulse"
+              className="group inline-flex items-center justify-center bg-gradient-to-r from-lime-400 via-green-500 to-lime-600 text-white px-12 py-6 rounded-3xl font-bold text-xl transition-all duration-500 hover:scale-110 hover:shadow-2xl hover:shadow-lime-500/30 relative overflow-hidden animate-pulse"
             >
               {/* Mouse cursor animation */}
               <div className="absolute -top-2 -left-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">

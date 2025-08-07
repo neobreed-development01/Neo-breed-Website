@@ -1,23 +1,8 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Linkedin, Instagram, Youtube, Twitter, Mail, MapPin } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-
-  const footerLinks = {
-    company: [
-      { name: 'About', path: '/about' },
-      { name: 'Our Companies', path: '/companies' },
-      { name: 'Services', path: '/services' },
-      { name: 'Contact Us', path: '/contact' },
-    ],
-    resources: [
-      { name: 'Investors', path: '/investors' },
-      { name: 'Join Us', path: '/join-us' },
-      { name: 'Meet the Founder', path: '/founder' },
-    ],
-  };
 
   const socialLinks = [
     { icon: Linkedin, href: '#', label: 'LinkedIn' },

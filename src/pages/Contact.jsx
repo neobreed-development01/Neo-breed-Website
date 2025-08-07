@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Phone, Clock, Send, CheckCircle, UserCheck, ArrowRight, MessageCircle, MessageSquare } from 'lucide-react';
+import { Mail, Phone, Send, CheckCircle, UserCheck, ArrowRight, MessageCircle } from 'lucide-react';
 import { useContactForm } from '../hooks/useContactForm';
 
 const Contact = () => {
@@ -12,30 +12,6 @@ const Contact = () => {
     handleSubmit,
     resetForm
   } = useContactForm();
-
-  const contactInfo = [
-    {
-      icon: Mail,
-      title: 'General Inquiries',
-      value: 'info@neobreed.co.za',
-      link: 'mailto:info@neobreed.co.za',
-      description: 'Get answers to your questions'
-    },
-    {
-      icon: Phone,
-      title: 'Book a Call',
-      value: '+27 79 177 0676',
-      link: 'tel:+27791770676',
-      description: 'Schedule your free consultation'
-    },
-    {
-      icon: Clock,
-      title: 'Response Time',
-      value: 'Within 24 Hours Guaranteed',
-      link: null,
-      description: 'Monday - Friday: 8:00 AM - 6:00 PM SAST'
-    }
-  ];
 
   const interests = [
     'Marketing',
@@ -51,36 +27,62 @@ const Contact = () => {
       {/* Hero Section */}
       <section className="section-padding bg-gradient-primary relative overflow-hidden">
         {/* Background Elements */}
-        <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 to-transparent"></div>
-        <div className="absolute top-20 left-10 w-32 h-32 bg-green-500/5 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-10 w-40 h-40 bg-green-500/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
-        <div className="absolute top-1/2 left-1/4 w-24 h-24 bg-green-500/10 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '2s' }}></div>
-        <div className="absolute bottom-1/3 right-1/4 w-20 h-20 bg-green-400/8 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '3s' }}></div>
+        <div className="absolute inset-0">
+          <div className="absolute top-10 left-10 w-20 h-20 bg-lime-400/30 rounded-full blur-xl animate-pulse"></div>
+          <div className="absolute top-32 right-20 w-16 h-16 bg-green-400/25 rounded-full blur-lg animate-bounce" style={{ animationDelay: '0.5s', animationDuration: '3s' }}></div>
+          <div className="absolute bottom-20 left-1/4 w-12 h-12 bg-lime-300/35 rounded-full blur-md animate-pulse" style={{ animationDelay: '1s' }}></div>
+          <div className="absolute top-1/2 right-1/3 w-8 h-8 bg-green-300/30 rounded-full blur-sm animate-bounce" style={{ animationDelay: '1.5s', animationDuration: '2.5s' }}></div>
+        </div>
 
         <div className="container-modern relative z-10">
-          <div className="text-center mb-4">
-            <h1 className="heading-1">
-              Let us help you <span className="text-gradient"> to grow your business</span> 🤗
-            </h1>
+          <div className="text-center">
+            <div className="mb-8 animate-slide-up" style={{ animationDelay: '0.3s' }}>
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-4">
+                <span className="inline-block text-white hover:scale-105 transition-transform duration-300">Let's</span>{' '}
+                <span className="inline-block bg-gradient-to-r from-lime-400 via-green-500 to-lime-300 bg-clip-text text-transparent animate-pulse">Grow</span>{' '}
+                <span className="inline-block text-white hover:scale-105 transition-transform duration-300">Together</span>
+              </h1>
+              <div className="relative">
+                <h2 className="text-2xl md:text-3xl text-text-secondary font-light">
+                  Get Your Free Business Consultation Today
+                </h2>
+                <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-lime-400 to-green-400 rounded-full animate-pulse"></div>
+              </div>
+            </div>
+
+            <div className="mt-8 animate-bounce">
+              <div className="flex flex-col items-center text-text-secondary">
+                <span className="text-sm mb-2">Start Your Journey</span>
+                <div className="w-6 h-10 border-2 border-text-secondary rounded-full flex justify-center">
+                  <div className="w-1 h-3 bg-text-secondary rounded-full mt-2 animate-bounce"></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Contact Information */}
-      <section className="section-padding-sm bg-gradient-primary">
+      <section className="pt-16 pb-16 bg-gradient-primary">
         <div className="container-modern">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="text-center mb-12">
+            <h2 className="heading-2 mb-6">Get In <span className="text-gradient">Touch</span></h2>
+            <p className="body-large max-w-2xl mx-auto text-text-secondary">
+              Choose your preferred way to connect with us and start your business transformation journey
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             {/* Email */}
-            <div className="p-8 rounded-3xl hover-lift text-center group relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-r from-green-500/5 to-green-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
-                <div className="absolute inset-0 bg-green-500/10"></div>
+            <div className="bg-glass-card p-8 rounded-3xl border border-white/10 hover:border-lime-400/30 hover-lift transition-all duration-300 group text-center">
+              <div className="w-16 h-16 bg-gradient-to-r from-lime-500 to-green-500 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
+                <div className="absolute inset-0 bg-lime-500/10"></div>
                 <Mail className="w-8 h-8 text-white relative z-10" />
               </div>
-              <h3 className="font-semibold text-white mb-3">General Inquiries</h3>
+              <h3 className="heading-3 mb-4">Email Us</h3>
               <a
                 href="mailto:info@neobreed.co.za"
-                className="text-green-400 hover:text-green-300 transition-colors duration-200 block mb-3 group-hover:text-white"
+                className="text-lime-400 hover:text-lime-300 transition-colors duration-200 block mb-3 group-hover:text-white"
               >
                 info@neobreed.co.za
               </a>
@@ -88,16 +90,15 @@ const Contact = () => {
             </div>
 
             {/* Phone */}
-            <div className="p-8 rounded-3xl hover-lift text-center group relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-r from-green-500/5 to-green-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
+            <div className="bg-glass-card p-8 rounded-3xl border border-white/10 hover:border-lime-400/30 hover-lift transition-all duration-300 group text-center">
+              <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-lime-500 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
                 <div className="absolute inset-0 bg-green-500/10"></div>
                 <Phone className="w-8 h-8 text-white relative z-10" />
               </div>
-              <h3 className="font-semibold text-white mb-3">Book a Call</h3>
+              <h3 className="heading-3 mb-4">Call Us</h3>
               <a
                 href="tel:+27791770676"
-                className="text-green-400 hover:text-green-300 transition-colors duration-200 block mb-3 group-hover:text-white"
+                className="text-lime-400 hover:text-lime-300 transition-colors duration-200 block mb-3 group-hover:text-white"
               >
                 +27 79 177 0676
               </a>
@@ -105,18 +106,17 @@ const Contact = () => {
             </div>
 
             {/* WhatsApp */}
-            <div className="p-8 rounded-3xl hover-lift text-center group relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-r from-green-500/5 to-green-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
-                <div className="absolute inset-0 bg-green-500/10"></div>
+            <div className="bg-glass-card p-8 rounded-3xl border border-white/10 hover:border-lime-400/30 hover-lift transition-all duration-300 group text-center">
+              <div className="w-16 h-16 bg-gradient-to-r from-lime-600 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
+                <div className="absolute inset-0 bg-lime-600/10"></div>
                 <MessageCircle className="w-8 h-8 text-white relative z-10" />
               </div>
-              <h3 className="font-semibold text-white mb-3">WhatsApp Chat</h3>
+              <h3 className="heading-3 mb-4">WhatsApp</h3>
               <a
                 href="https://wa.me/27791770676?text=Hi%20Neo%20Breed%20Holdings,%20I'm%20interested%20in%20learning%20more%20about%20your%20services."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-green-400 hover:text-green-300 transition-colors duration-200 block mb-3 group-hover:text-white"
+                className="text-lime-400 hover:text-lime-300 transition-colors duration-200 block mb-3 group-hover:text-white"
               >
                 Chat with us
               </a>

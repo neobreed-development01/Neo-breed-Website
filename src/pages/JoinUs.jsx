@@ -13,9 +13,9 @@ const JoinUs = () => {
     },
     {
       title: 'Partner With Us',
-      description: 'Strategic partnerships for investors and organizations',
+      description: 'Strategic partnerships and business collaborations',
       icon: Handshake,
-      link: '/investors',
+      link: '/contact',
       color: 'from-purple-500 to-purple-600'
     }
   ];
@@ -122,9 +122,9 @@ const JoinUs = () => {
               <div className="bg-glass-card p-8 rounded-2xl hover-lift">
                 <div className="relative mb-6">
                   <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-white/30 shadow-2xl mx-auto bg-white/5 backdrop-blur-sm">
-                    <img 
-                      src="/Ofente.jpg" 
-                      alt="Ofentse Mokwena - Founder & CEO" 
+                    <img
+                      src="/Ofente.jpg"
+                      alt="Ofentse Mokwena - Founder & CEO"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -208,8 +208,8 @@ const JoinUs = () => {
                 Get in Touch
                 <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
               </Link>
-              <Link to="/investors" className="btn-secondary group">
-                Learn About Investment
+              <Link to="/about" className="btn-secondary group">
+                Learn About Us
                 <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
               </Link>
             </div>

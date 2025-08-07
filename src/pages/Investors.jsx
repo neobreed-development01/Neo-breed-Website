@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Users, TrendingUp, DollarSign, Target, 
+import {
+  Users, TrendingUp, DollarSign, Target,
   ArrowRight, CheckCircle, Building, Globe, Shield,
   Award,
   Rocket,
@@ -135,20 +135,20 @@ const Investors = () => {
         {/* Background Elements */}
         <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 to-transparent"></div>
         <div className="absolute top-20 left-10 w-32 h-32 bg-green-500/5 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-10 w-40 h-40 bg-green-500/5 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
-        <div className="absolute top-1/2 left-1/4 w-24 h-24 bg-green-500/10 rounded-full blur-2xl animate-pulse" style={{animationDelay: '2s'}}></div>
-        <div className="absolute bottom-1/3 right-1/4 w-20 h-20 bg-green-400/8 rounded-full blur-2xl animate-pulse" style={{animationDelay: '3s'}}></div>
-        
+        <div className="absolute bottom-20 right-10 w-40 h-40 bg-green-500/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+        <div className="absolute top-1/2 left-1/4 w-24 h-24 bg-green-500/10 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '2s' }}></div>
+        <div className="absolute bottom-1/3 right-1/4 w-20 h-20 bg-green-400/8 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '3s' }}></div>
+
         <div className="container-modern relative z-10">
           <div className="text-center mb-16">
             <div className="inline-flex items-center space-x-2 bg-glass-card px-6 py-3 rounded-full mb-8 border border-green-500/20 hover:border-green-500/40 transition-all duration-300 hover:scale-105">
               <span className="text-green-400 text-sm font-medium">Investment Opportunities</span>
             </div>
-            <h1 
+            <h1
               className="heading-1 mb-6"
               dangerouslySetInnerHTML={{ __html: "<span className=\"text-gradient\">Investors</span> & Partners" }}
             />
-            <p 
+            <p
               className="body-large max-w-4xl mx-auto mb-8"
               dangerouslySetInnerHTML={{ __html: "Join our network of <span className=\"text-green-400\">strategic investors and partners</span> who are building Africa's future through innovative investments and collaborative partnerships. We offer unique opportunities to participate in the continent's growth story." }}
             />
@@ -157,8 +157,8 @@ const Investors = () => {
                 Start Investing
                 <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
               </Link>
-              <Link to="/founder" className="btn-secondary group">
-                Meet the Founder
+              <Link to="/about" className="btn-secondary group">
+                Learn More About Us
                 <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
               </Link>
             </div>
@@ -175,7 +175,7 @@ const Investors = () => {
               Key metrics and targets that demonstrate our growth potential and investment value
             </p>
           </div>
-          
+
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {investmentHighlights.map((highlight, index) => (
               <div key={index} className="bg-glass-card p-8 rounded-3xl hover-lift text-center group relative overflow-hidden">
@@ -198,7 +198,7 @@ const Investors = () => {
         <div className="container-modern">
           <div className="bg-glass-card p-12 rounded-3xl relative overflow-hidden">
             <div className="absolute top-6 right-6 w-20 h-20 bg-green-500/8 rounded-full blur-xl animate-pulse"></div>
-            <div className="absolute bottom-6 left-6 w-16 h-16 bg-green-400/6 rounded-full blur-lg animate-pulse" style={{animationDelay: '1s'}}></div>
+            <div className="absolute bottom-6 left-6 w-16 h-16 bg-green-400/6 rounded-full blur-lg animate-pulse" style={{ animationDelay: '1s' }}></div>
             <div className="relative z-10">
               <h2 className="heading-2 mb-8 text-center">
                 The Request: <span className="text-gradient">Strategic Partnership</span>
@@ -206,7 +206,7 @@ const Investors = () => {
               <p className="body-large text-center max-w-4xl mx-auto mb-12">
                 We're not just looking for investors. We're looking for mission-aligned partners who believe in innovation-led economic development, want to build a sustainable, scalable company rooted in Africa, and bring value through experience, network, or financial acumen.
               </p>
-              
+
               <div className="grid md:grid-cols-3 gap-8 text-center">
                 <div className="group">
                   <div className="w-20 h-20 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
@@ -216,7 +216,7 @@ const Investors = () => {
                   <h3 className="heading-3 mb-3">Wealth Creation</h3>
                   <p className="text-text-secondary">Building sustainable financial returns through strategic investments</p>
                 </div>
-                
+
                 <div className="group">
                   <div className="w-20 h-20 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
                     <div className="absolute inset-0 bg-green-500/10"></div>
@@ -225,7 +225,7 @@ const Investors = () => {
                   <h3 className="heading-3 mb-3">Enterprise Development</h3>
                   <p className="text-text-secondary">Fostering the growth of innovative businesses across Africa</p>
                 </div>
-                
+
                 <div className="group">
                   <div className="w-20 h-20 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
                     <div className="absolute inset-0 bg-green-500/10"></div>
@@ -279,7 +279,7 @@ const Investors = () => {
         <div className="container-modern">
           <div className="bg-glass-card p-12 rounded-3xl relative overflow-hidden">
             <div className="absolute top-6 right-6 w-16 h-16 bg-green-500/8 rounded-full blur-xl animate-pulse"></div>
-            <div className="absolute bottom-6 left-6 w-12 h-12 bg-green-400/6 rounded-full blur-lg animate-pulse" style={{animationDelay: '1s'}}></div>
+            <div className="absolute bottom-6 left-6 w-12 h-12 bg-green-400/6 rounded-full blur-lg animate-pulse" style={{ animationDelay: '1s' }}></div>
             <div className="relative z-10">
               <h2 className="heading-2 mb-8 text-center">Revenue <span className="text-gradient">Model</span></h2>
               <div className="grid md:grid-cols-2 gap-12">
@@ -312,7 +312,7 @@ const Investors = () => {
                     </li>
                   </ul>
                 </div>
-                
+
                 <div>
                   <h3 className="heading-3 mb-6">Financial Flow</h3>
                   <ul className="space-y-4">
@@ -384,13 +384,13 @@ const Investors = () => {
         <div className="container-modern">
           <div className="bg-glass-card p-12 rounded-3xl relative overflow-hidden">
             <div className="absolute top-6 right-6 w-20 h-20 bg-green-500/8 rounded-full blur-xl animate-pulse"></div>
-            <div className="absolute bottom-6 left-6 w-16 h-16 bg-green-400/6 rounded-full blur-lg animate-pulse" style={{animationDelay: '1s'}}></div>
+            <div className="absolute bottom-6 left-6 w-16 h-16 bg-green-400/6 rounded-full blur-lg animate-pulse" style={{ animationDelay: '1s' }}></div>
             <div className="relative z-10">
               <h2 className="heading-2 mb-8 text-center">Investor <span className="text-gradient">Offer</span></h2>
               <p className="body-large text-center max-w-3xl mx-auto mb-12">
                 We are inviting a strategic investor to join us as an equity partner in Neo Breed Holdings with comprehensive benefits and decision-making rights.
               </p>
-              
+
               <div className="grid md:grid-cols-3 gap-8 text-center">
                 <div className="group">
                   <div className="w-20 h-20 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
@@ -400,7 +400,7 @@ const Investors = () => {
                   <h3 className="heading-3 mb-3">Equity Partner</h3>
                   <p className="text-text-secondary">10–20% available for negotiation in Neo Breed Holdings</p>
                 </div>
-                
+
                 <div className="group">
                   <div className="w-20 h-20 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
                     <div className="absolute inset-0 bg-green-500/10"></div>
@@ -409,7 +409,7 @@ const Investors = () => {
                   <h3 className="heading-3 mb-3">Board Member</h3>
                   <p className="text-text-secondary">Advisory rights and strategic decision-making involvement</p>
                 </div>
-                
+
                 <div className="group">
                   <div className="w-20 h-20 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 relative overflow-hidden group-hover:scale-110 transition-transform duration-300">
                     <div className="absolute inset-0 bg-green-500/10"></div>
@@ -531,7 +531,7 @@ const Investors = () => {
         <div className="container-modern">
           <div className="bg-glass-card p-12 rounded-3xl text-center relative overflow-hidden">
             <div className="absolute top-6 right-6 w-16 h-16 bg-green-500/8 rounded-full blur-xl animate-pulse"></div>
-            <div className="absolute bottom-6 left-6 w-12 h-12 bg-green-400/6 rounded-full blur-lg animate-pulse" style={{animationDelay: '1s'}}></div>
+            <div className="absolute bottom-6 left-6 w-12 h-12 bg-green-400/6 rounded-full blur-lg animate-pulse" style={{ animationDelay: '1s' }}></div>
             <div className="relative z-10">
               <h2 className="heading-2 mb-6">
                 Ready to <span className="text-gradient">Partner</span> With Us?
@@ -544,8 +544,8 @@ const Investors = () => {
                   Let's Talk Partnership
                   <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
                 </Link>
-                <Link to="/founder" className="btn-secondary group">
-                  Meet the Founder
+                <Link to="/about" className="btn-secondary group">
+                  Our Story
                   <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
                 </Link>
               </div>

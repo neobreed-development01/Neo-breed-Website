@@ -56,18 +56,15 @@ const Navbar = () => {
   const navItems = [
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
-    { name: 'Our Companies', path: '/companies' },
-    { name: 'Investors', path: '/investors' },
-    { name: 'Meet the Founder', path: '/founder' },
     { name: 'Contact Us', path: '/contact' },
   ];
 
   const serviceItems = [
     { name: 'Marketing', path: '/marketing' },
     { name: 'Human Resources', path: '/human-resources' },
-    { name: 'Finance', path: '/contact' },
-    { name: 'Development', path: '/contact' },
-    { name: 'Operations', path: '/contact' },
+    { name: 'Finance', path: '/finance' },
+    { name: 'Software Development', path: '/technology' },
+    { name: 'Operations', path: '/operations' },
   ];
 
   const isActive = (path) => location.pathname === path;
