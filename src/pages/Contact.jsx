@@ -38,18 +38,12 @@ const Contact = () => {
   ];
 
   const interests = [
-    'Investment Partnership - Explore joint ventures and strategic investments',
-    'Business Development Services - Scale your company with our expertise',
-    'Technology Solutions - Custom software, web & mobile development',
-    'Marketing & Branding - Digital marketing and brand development',
-    'Strategic Consulting - Business optimization and growth strategies',
-    'Asset Management - Investment opportunities and portfolio management',
-    'Startup Incubation - Early-stage business development and mentoring',
-    'Enterprise Solutions - Large-scale business transformation projects',
-    'Partnership Opportunities - Collaborate with Neo Breed Holdings',
-    'Career Opportunities - Join our growing team',
-    'Media & Press Inquiries - Interview requests and media relations',
-    'General Inquiry - Other questions or information requests'
+    'Marketing',
+    'Human Resources',
+    'Finance',
+    'Development',
+    'Operations',
+    'General Inquiry'
   ];
 
   return (
